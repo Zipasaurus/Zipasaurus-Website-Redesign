@@ -112,7 +112,7 @@ function initViewer(THREE, OrbitControls, GLTFLoader) {
     mode = next;
     document.querySelectorAll('.mode-btn[data-mode]').forEach(b =>
       b.classList.toggle('active', b.dataset.mode === mode));
-    solidMeshes.forEach(m => { const mats = Array.isArray(m.material) ? m.material : [m.material]; mats.forEach(mt => { if (mt) mt.visible = mode !== 'topology'; }); });
+    solidMeshes.forEach(m => { const mats = Array.isArray(m.material) ? m.material : [m.material]; mats.forEach(mt => { if (mt) { mt.colorWrite = mode !== 'topology'; mt.depthWrite = mode !== 'topology'; } }); });
     topoLines.forEach(l => { l.visible = (mode === 'overlay' || mode === 'topology'); });
     triLines.forEach(l => { l.visible = (mode === 'triangles'); });
   }
@@ -159,10 +159,12 @@ function initViewer(THREE, OrbitControls, GLTFLoader) {
         edges += topoGeo.attributes.position.count / 2;
         const topo = new THREE.LineSegments(topoGeo, topoMat);
         topo.renderOrder = 2;
+        topo.frustumCulled = false;
         child.add(topo);
         topoLines.push(topo);
         const tri = new THREE.LineSegments(new THREE.WireframeGeometry(geo), triMat);
         tri.renderOrder = 2;
+        tri.frustumCulled = false;
         child.add(tri);
         triLines.push(tri);
       });

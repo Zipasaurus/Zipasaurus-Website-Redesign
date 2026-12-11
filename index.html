@@ -117,8 +117,8 @@
 <script>
 (function(){
   try{
-    var n = parseInt(localStorage.getItem('zip-visits') || '0', 10) + 1;
-    localStorage.setItem('zip-visits', String(n));
+    var n = parseInt(localStorage.getItem('zip-visits-v2') || '0', 10) + 1;
+    localStorage.setItem('zip-visits-v2', String(n));
     var s = String(n).padStart(6, '0');
     document.getElementById('hit-counter').innerHTML = s.split('').map(function(d){ return '<span class="digit">'+d+'</span>'; }).join('');
   }catch(e){}
