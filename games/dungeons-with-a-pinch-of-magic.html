@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dungeons with a Pinch of Magic — Zipasaurus</title>
+<meta name="description" content="Dungeons with a Pinch of Magic: FPS · Horror by Shaun (Zipasaurus). Unity · Web. Free on itch.io.">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="container header-in">
+    <a class="wordmark" href="../index.html"><span class="dino" aria-hidden="true">🦖</span> ZIPASAURUS</a>
+    <nav aria-label="Main">
+      <a href="../index.html#games">Games</a>
+      <a href="../index.html#music">Music</a>
+      <a href="../models.html">Models</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+      <a class="cta-itch" href="https://zipasaurus.itch.io/">Play on itch.io</a>
+    </nav>
+  </div>
+</header><main id="main">
+<div class="container">
+  <div class="case-hero">
+    <p><a class="back-link" href="../index.html#games">← All games</a></p>
+    <p class="meta">Unity · Web</p>
+    <h1>Dungeons with a Pinch of Magic</h1>
+    <p class="lede measure" style="font-size:1.2rem;color:var(--ink-soft)">Kill the ghosts. You can’t die — I ran out of time. A first-person horror shooter built in about 40 hours across a working weekend. Full-screen before playing, thanks.</p>
+    <div class="hero-ctas" style="margin-top:22px">
+      <a class="btn btn-primary" href="https://zipasaurus.itch.io/dungeons-with-a-pinch-of-magic">▶ Play free on itch.io</a>
+    </div>
+  </div>
+  <div class="case-cover"><img src="https://img.itch.zone/aW1nLzIyNjc0MTg2LnBuZw==/347x500/tvRmz5.png" alt="Dungeons with a Pinch of Magic cover art" loading="lazy" onerror="this.parentNode.innerHTML='<span class=fallback>👻</span>'"></div>
+  <div class="facts"><div class="fact"><span>Engine</span><b>Unity</b></div><div class="fact"><span>Build time</span><b>~40 hours</b></div><div class="fact"><span>Platform</span><b>Web (HTML5)</b></div><div class="fact"><span>Genre</span><b>FPS · Horror</b></div></div>
+  <div class="measure">
+    <h2 class="sec-title" style="font-size:1.6rem">My role</h2>
+    <p>Walls, floors and crates by Shade; everything else by me. Sounds from Pixabay. Built in ~40 hours for The Soapbox Jam #1.</p>
+    <p><b>Game jam:</b> The Soapbox Jam #1.</p>
+    <p>Free to play in the browser on <a href="https://zipasaurus.itch.io/dungeons-with-a-pinch-of-magic">itch.io</a>. If you try it, I’d love to hear what you think — <a href="../index.html#contact">say hello</a>.</p>
+  </div>
+  <div class="case-nav"><a href="will-of-the-wizard.html">← Will of the Wizard</a><a href="pleasant-present.html">Pleasant Present →</a></div>
+</div>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <p class="colophon">© 2026 Shaun “Zipasaurus” · UK<br>
+      Hand-written HTML, CSS and JavaScript. No framework, no tracking.<br>
+      Set in Fraunces and system type · <a href="../feed.xml">RSS</a> · <a href="../Gallery.html">car gallery</a> · <a href="../watchlist.html">watchlist</a></p>
+      <p class="colophon">visitor <span class="counter" id="hit-counter">000000</span></p>
+    </div>
+  </div>
+</footer><script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll (one behaviour, gated)
+  var els = document.querySelectorAll('.reveal');
+  if(reduced || !('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); }
+  else{
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  // honest counter
+  try{
+    var n = parseInt(localStorage.getItem('zip-visits-v5')||'0',10)+1;
+    localStorage.setItem('zip-visits-v5', String(n));
+    var c = document.getElementById('hit-counter'); if(c) c.textContent = String(n).padStart(6,'0');
+  }catch(e){}
+  // click-to-load mix embed
+  var lb = document.getElementById('load-mix');
+  if(lb){ lb.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.className='embed-frame'; f.title='Happy Hardcore Mix on SoundCloud'; f.loading='lazy';
+    f.src='https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2046907200&color=177245&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false';
+    lb.parentNode.replaceWith(f);
+  });}
+  // latest Bluesky post
+  var lp = document.getElementById('latest-post');
+  if(lp){
+    fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=zipasaurus.bsky.social&limit=1&filter=posts_no_replies')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var item = d && d.feed && d.feed[0]; if(!item) return;
+        var post = item.post, text = (post.record && post.record.text) || ''; if(!text) return;
+        var rkey = post.uri.split('/').pop();
+        lp.textContent = 'Latest on Bluesky: \u201C' + text.slice(0,120) + (text.length>120?'\u2026':'') + '\u201D ';
+        var a = document.createElement('a'); a.href='https://bsky.app/profile/zipasaurus.bsky.social/post/'+rkey; a.textContent='read \u2192';
+        lp.appendChild(a);
+      }).catch(function(){});
+  }
+  // poke
+  var pb = document.getElementById('poke-btn');
+  if(pb){
+    var pokes = 0; try{ pokes = parseInt(localStorage.getItem('zip-pokes')||'0',10); }catch(e){}
+    var pc = document.getElementById('poke-count');
+    function show(){ pc.textContent = pokes ? ('poked ' + pokes + (pokes===1?' time':' times') + '. he poked back.') : ''; }
+    show();
+    pb.addEventListener('click', function(){ pokes++; try{ localStorage.setItem('zip-pokes', String(pokes)); }catch(e){} show(); });
+  }
+  // Konami dino rain (hidden treat)
+  var seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], pos=0;
+  document.addEventListener('keydown', function(e){
+    pos = (e.key===seq[pos]) ? pos+1 : (e.key===seq[0] ? 1 : 0);
+    if(pos===seq.length){ pos=0; rain(); }
+  });
+  function rain(){
+    if(reduced) return;
+    for(var i=0;i<24;i++){
+      var s=document.createElement('span'); s.textContent='🦖';
+      s.style.cssText='position:fixed;top:-40px;font-size:'+(18+Math.random()*22)+'px;left:'+(Math.random()*100)+'vw;z-index:99;pointer-events:none;transition:transform 2.6s linear,opacity 2.6s';
+      document.body.appendChild(s);
+      requestAnimationFrame(function(el){ return function(){ el.style.transform='translateY(110vh) rotate(360deg)'; el.style.opacity='0'; }; }(s));
+      setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2800);
+    }
+  }
+})();
+</script>
+</body>
+</html>
