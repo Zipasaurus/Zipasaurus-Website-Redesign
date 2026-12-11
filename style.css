@@ -178,3 +178,7 @@ footer .scribble{color:#ffe94d}
 section>h2, .container>h2, .container>h3{color:#ffffff}
 .panel h2, .panel h3, .quest-card h3, .blog-post h3{color:#111111}
 .top-games{margin-top:8px}
+
+/* v2.3 polish */
+.top-game .tile{display:block}
+.top-games{margin-top:10px}
