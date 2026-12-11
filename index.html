@@ -3,147 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zipasaurus — Game Developer 🦖</title>
-<meta name="description" content="Zipasaurus is a UK game developer building small, playable worlds in Unity — games, 3D assets, game jams and DJ mixes.">
+<title>Zipasaurus 🦖 | Game Dev</title>
+<meta name="description" content="Zipasaurus — UK game developer. Play my games, hear my mixes, poke my 3D models.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="container">
-
 <div class="top-bar">
-  <div class="logo">ZIPASAURUS <span class="sub">// game dev</span></div>
-  <nav class="nav-links">
-    <a href="index.html" class="active">./home</a>
-    <a href="Projects.html">./projects</a>
-    <a href="about.html">./about</a>
-    <a href="dj.html">./dj-zone</a>
-    <a href="Socials.html">./contact</a>
-  </nav>
+  <div class="logo">ZIPASAURUS <span class="sub">~*~ rawr ~*~</span></div>
+  <nav class="nav-links"><a href="index.html" class="active">Home</a><a href="Projects.html">Games</a><a href="dj.html">Music</a><a href="assets.html">3D Stuff</a><a href="about.html">About</a><a href="Socials.html">Contact</a></nav>
+</div>
+<div class="marquee" aria-hidden="true"><span class="track">★ WELCOME TO MY PAGE ★ NEW GAME: NAGUKAB — PLAY IT FREE ON ITCH.IO ★ NOW DJING: HAPPY HARDCORE MIX ★ SIGN MY GUESTBOOK (DM ME) ★ BEST VIEWED WITH THE SOUND ON ★</span></div>
+
+<h1 class="profile-name">Zipasaurus</h1>
+<p class="tagline">"i make games. rawr." 🦖</p>
+
+<div class="profile-grid">
+  <div>
+    <div class="polaroid">
+      <div class="photo">🦖</div>
+      <div class="caption">me irl (artist's impression)</div>
+    </div>
+    <div class="panel mood-box">
+      <div class="row"><span>Mood:</span><b>building 🛠️</b></div>
+      <div class="row"><span>Status:</span><span class="online">● ONLINE-ish</span></div>
+      <div class="row"><span>Last login:</span><b>today, probably</b></div>
+      <div class="row"><span>Location:</span><b>United Kingdom</b></div>
+      <div class="row"><span>Visitors:</span><span class="counter" id="hit-counter" title="counted on your browser, very 2006"></span></div>
+    </div>
+    <div class="contact-box">
+      <div class="ms-head">Contacting Zipasaurus</div>
+      <a href="https://zipasaurus.bsky.social">✉️ Send Message (Bluesky)</a>
+      <a href="https://zipasaurus.itch.io/">➕ Add to Friends (itch.io)</a>
+      <a href="https://www.instagram.com/zipasaurus/">💬 Instant Message (Instagram)</a>
+      <a href="Projects.html">🎮 View My Games</a>
+      <a href="dj.html">🎧 View My Mixes</a>
+      <a href="assets.html">🧊 View My 3D Stuff</a>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="ms-head">Zipasaurus's Interests</div>
+      <table class="interests">
+        <tr><th>General</th><td>3D modelling, game jams, 2000s Rovers &amp; MGs, guitar, anime, VR</td></tr>
+        <tr><th>Music</th><td>OldSkool techno, DnB, house, happy hardcore — I DJ VRChat raves</td></tr>
+        <tr><th>Games</th><td>Making them, mostly. Five shipped so far, all free on itch.io</td></tr>
+        <tr><th>Heroes</th><td>Code Bullet, Dani Dev — small games, big energy</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div>
+    <div class="panel">
+      <div class="ms-head">About me</div>
+      <p>Hi, I'm <b>Zip</b> — a games developer from the UK. I specialise in 3D modelling (clothes and outfits for humanoids, and lately cars for Assetto Corsa), and I build small games in Unity.</p>
+      <p>I'm currently a games design student at university, working towards my own little studio called <b>Aphantasia</b>. I spent four years in a corporate job first — it wasn't for me, so now I make games instead. Plan: finish uni, do a masters abroad, keep shipping small sharp games the whole way.</p>
+      <p><span class="sticker">5 games shipped!</span> <span class="sticker pink">jam gremlin</span> <span class="sticker lime">also DJs</span></p>
+      <p><a class="btn" href="Projects.html">▶ Play my games</a> <a class="btn btn-blue" href="Socials.html">Say hi</a></p>
+    </div>
+
+    <div class="panel">
+      <div class="ms-head">Zipasaurus's Top 5 Games</div>
+      <div class="top-games">
+        <div class="top-game"><a href="https://zipasaurus.itch.io/nagukab"><span class="tile cover-nagukab">🦖</span><span class="gname">Nagukab</span></a><span class="gsub">3D adventure ★ featured</span></div>
+        <div class="top-game"><a href="https://zipasaurus.itch.io/dungeons-with-a-pinch-of-magic"><span class="tile cover-dungeon">👻</span><span class="gname">Dungeons with a Pinch of Magic</span></a><span class="gsub">horror, made in ~40h</span></div>
+        <div class="top-game"><a href="https://zipasaurus.itch.io/will-of-the-wizard"><span class="tile cover-wizard">🧙</span><span class="gname">Will of the Wizard</span></a><span class="gsub">jam platformer</span></div>
+        <div class="top-game"><a href="https://zipasaurus.itch.io/pleasant-present"><span class="tile cover-present">🎁</span><span class="gname">Pleasant Present</span></a><span class="gsub">rhythm, team of 4</span></div>
+        <div class="top-game"><a href="https://zipasaurus.itch.io/snorlax-cookie-clicker"><span class="tile cover-snorlax">🍪</span><span class="gname">Snorlax Cookie Clicker</span></a><span class="gsub">browser clicker</span></div>
+      </div>
+      <p class="scribble">all free, all playable in your browser → <a href="Projects.html">the full list</a></p>
+    </div>
+
+    <div class="panel">
+      <div class="ms-head">♪ Profile song</div>
+      <p class="muted">Every good profile needs a song. This one's mine — press play, no autoplay jumpscares, promise.</p>
+      <div class="music-player">
+        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" title="Happy Hardcore Mix on SoundCloud"
+          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2046907200&color=ff6600&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
+      </div>
+      <p><a href="dj.html">More mixes in the DJ Zone →</a></p>
+    </div>
+
+    <div class="blog-post">
+      <div class="bhead"><span class="bt">Latest blog entries</span><span class="bd">[view all]</span></div>
+      <div class="bbody">
+        <p>• <b>Shipped Nagukab</b> — my "Less Is More" jam game. Every asset and animation by me. <a href="Projects.html">Play it</a></p>
+        <p>• <b>40 hours, one haunted dungeon</b> — Dungeons with a Pinch of Magic, built for The Soapbox Jam.</p>
+        <p>• <b>New mix up</b> — Happy Hardcore Mix, 42 minutes of rave energy. <a href="dj.html">Listen</a></p>
+      </div>
+      <div class="bfoot">Posted by Zipasaurus · Mood: productive · Music: happy hardcore</div>
+    </div>
+
+    <div class="panel2">
+      <p class="scribble">sign my guestbook!! (it lives in my DMs now — <a href="https://zipasaurus.bsky.social">Bluesky</a> or <a href="https://www.instagram.com/zipasaurus/">Instagram</a>)</p>
+      <p class="muted">Follow on itch.io — new builds and jam entries land there first. No spam, just games.</p>
+    </div>
+  </div>
 </div>
 
-<header class="hero">
-  <div class="prompt">boot ./zipasaurus --portfolio<span class="cursor"></span></div>
-  <p class="kicker">UK game developer · Unity · 3D · Game jams</p>
-  <h1>Hi, I’m Zip. 🦖</h1>
-  <p class="lede">I build small, playable worlds — <strong>Unity games</strong>, hand-made <strong>3D assets</strong> and jam prototypes, with DJ mixes on the side. <span class="muted">Start with my featured game, or browse the quest log.</span></p>
-  <div class="btn-row">
-    <a class="btn btn-primary" href="https://zipasaurus.itch.io/nagukab">▶ Play Nagukab</a>
-    <a class="btn" href="Projects.html">View all projects</a>
-    <a class="btn btn-ghost" href="Socials.html">Get in touch</a>
-  </div>
-  
-  <div class="social-row" aria-label="Social links">
-    <a href="https://zipasaurus.itch.io/"><img class="social-icon" src="https://cdn.simpleicons.org/itchdotio" alt="" width="22" height="22" loading="lazy">itch.io</a>
-    <a href="https://zipasaurus.bsky.social"><img class="social-icon" src="https://cdn.simpleicons.org/bluesky" alt="" width="22" height="22" loading="lazy">Bluesky</a>
-    <a href="https://www.instagram.com/zipasaurus/"><img class="social-icon" src="https://cdn.simpleicons.org/instagram" alt="" width="22" height="22" loading="lazy">Instagram</a>
-    <a href="https://www.youtube.com/@zipasaurus"><img class="social-icon" src="https://cdn.simpleicons.org/youtube" alt="" width="22" height="22" loading="lazy">YouTube</a>
-    <a href="https://github.com/Zipasaurus"><img class="social-icon" src="https://cdn.simpleicons.org/github/e8f1f8" alt="" width="22" height="22" loading="lazy">GitHub</a>
-  </div>
-  <p class="muted">Follow on itch.io — new builds and jam entries land there first. No spam, just games.</p>
-  <div class="stat-grid">
-    <div class="stat"><div class="num">5</div><div class="lbl">games on itch.io</div></div>
-    <div class="stat"><div class="num">Unity</div><div class="lbl">engine · C#</div></div>
-    <div class="stat"><div class="num">Blender</div><div class="lbl">3D modelling &amp; animation</div></div>
-    <div class="stat"><div class="num">Jams</div><div class="lbl">rapid prototypes</div></div>
-  </div>
-</header>
-
-<section>
-  <div class="prompt">cat ./projects/featured.txt</div>
-  <h2>Featured quest</h2>
-  <article class="quest-card featured">
-    <div class="cover cover-nagukab">NAGUKAB</div>
-    <div class="quest-body">
-      <div class="block-header"><span>nagukab/</span><span>[3D · Adventure · Game Jam]</span></div>
-      <h3>Nagukab</h3>
-      <p>A short 3D adventure built around the theme <strong>“Less Is More.”</strong> You play a robot with limited energy — manage resources carefully while dealing with enemies, harvesting energy from crates and repairing doors.</p>
-      <p class="muted">All assets and animations made by me. Coding assisted by Qwen 3.7; sound effects from Pixabay under free-use licensing.</p>
-      <div class="tags"><span class="tag">Unity</span><span class="tag">3D</span><span class="tag">Adventure</span><span class="tag">Game Jam</span></div>
-      <div class="play"><a class="btn btn-primary" href="https://zipasaurus.itch.io/nagukab">▶ Play on itch.io</a></div>
-    </div>
-  </article>
-</section>
-
-<section>
-  <div class="prompt">ls ./projects --latest</div>
-  <h2>Latest quests</h2>
-  <div class="grid">
-    <article class="quest-card">
-      <div class="cover cover-dungeons">DUNGEONS</div>
-      <div class="quest-body">
-        <h3>Dungeons with a Pinch of Magic</h3>
-        <p class="muted">First-person · Horror · Shooter</p>
-        <p>Fight through a dungeon and take on ghosts — built in roughly 40 hours for The Soapbox Jam.</p>
-        <div class="play"><a class="btn" href="https://zipasaurus.itch.io/dungeons-with-a-pinch-of-magic">▶ Play</a></div>
-      </div>
-    </article>
-    <article class="quest-card">
-      <div class="cover cover-wizard">WIZARD</div>
-      <div class="quest-body">
-        <h3>Will of the Wizard</h3>
-        <p class="muted">Platformer · College Game Jam</p>
-        <p>A wizard in training attempts a dangerous dungeon in this jam platformer.</p>
-        <div class="play"><a class="btn" href="https://zipasaurus.itch.io/will-of-the-wizard">▶ Play</a></div>
-      </div>
-    </article>
-    <article class="quest-card">
-      <div class="cover cover-present">PRESENT</div>
-      <div class="quest-body">
-        <h3>Pleasant Present</h3>
-        <p class="muted">Rhythm · Collaborative</p>
-        <p>A rhythm game made with Shay, James and Jack for the Solace &amp; Joy project.</p>
-        <div class="play"><a class="btn" href="https://zipasaurus.itch.io/pleasant-present">▶ Play</a></div>
-      </div>
-    </article>
-  </div>
-  <p style="margin-top:14px"><a href="Projects.html">Open the full quest log →</a></p>
-</section>
-
-<section>
-  <div class="prompt">cat ./player/loadout.txt</div>
-  <h2>Loadout</h2>
-  <div class="panel">
-    <div class="skillbar"><div class="row"><span>Unity · C#</span><span>Primary engine</span></div><div class="track"><div class="fill" style="width:88%"></div></div></div>
-    <div class="skillbar"><div class="row"><span>Blender · 3D modelling</span><span>Advanced</span></div><div class="track"><div class="fill" style="width:85%"></div></div></div>
-    <div class="skillbar"><div class="row"><span>Game design · GDDs</span><span>Level &amp; mechanics</span></div><div class="track"><div class="fill" style="width:78%"></div></div></div>
-    <div class="skillbar"><div class="row"><span>DJ · music</span><span>OldSkool · DnB · House</span></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
-    <p class="muted">Full skill tree on the <a href="about.html">About page</a>.</p>
-  </div>
-</section>
-
-<section>
-  <div class="prompt">ls ./lab</div>
-  <h2>The lab</h2>
-  <p class="muted">Experiments and extras — kept out of the main quest line, still worth a look.</p>
-  <div class="lab-links">
-    <a href="assets.html"><span class="t">🧊 3D Assets</span><br><span class="d">Interactive models with topology wireframe overlay</span></a>
-    <a href="GDD.html"><span class="t">📐 Game Design Docs</span><br><span class="d">Design slides for Nightmare</span></a>
-    <a href="Gallery.html"><span class="t">🚗 Gallery</span><br><span class="d">Cars, photos and clips</span></a>
-    <a href="watchlist.html"><span class="t">🍿 Watchlist</span><br><span class="d">Anime, films and reviews</span></a>
-    <a href="Setup.html"><span class="t">🖥️ Setup</span><br><span class="d">The machines behind the work</span></a>
-    <a href="NoteTaker/index.html"><span class="t">🗒️ Planner</span><br><span class="d">Game dev terminal planner</span></a>
-  </div>
-</section>
-
-<section>
-  <div class="block">
-    <div class="prompt">cat ./contact.txt</div>
-    <h2>Party up?</h2>
-    <p>Want to talk games, 3D assets, jams or music? The fastest routes are Bluesky and Instagram DMs.</p>
-    <div class="btn-row">
-      <a class="btn btn-primary" href="https://zipasaurus.bsky.social"><img class="social-icon" src="https://cdn.simpleicons.org/bluesky" alt="" width="22" height="22" loading="lazy">Message on Bluesky</a>
-      <a class="btn" href="https://www.instagram.com/zipasaurus/"><img class="social-icon" src="https://cdn.simpleicons.org/instagram" alt="" width="22" height="22" loading="lazy">Message on Instagram</a>
-      <a class="btn btn-ghost" href="Socials.html">All links</a>
-    </div>
-  </div>
-</section>
+<script>
+(function(){
+  try{
+    var n = parseInt(localStorage.getItem('zip-visits') || '1336', 10) + 1;
+    localStorage.setItem('zip-visits', String(n));
+    var s = String(n).padStart(6, '0');
+    document.getElementById('hit-counter').innerHTML = s.split('').map(function(d){ return '<span class="digit">'+d+'</span>'; }).join('');
+  }catch(e){}
+})();
+</script>
 
 <footer>
-  <p>ZIPASAURUS — game developer. <span class="accent">System status: Online</span></p>
-  <p class="muted">Games hosted on <a href="https://zipasaurus.itch.io/">itch.io</a> · <a href="press.html">Plain CV / Press</a></p>
+  <div class="webring">~*~ <a href="index.html">« prev</a> | <a href="Projects.html">random game</a> | <a href="Socials.html">next »</a> ~*~ part of the <b>UK Game Dev Webring</b> (population: me, so far)</div>
+  <div>
+    <a class="btn88" style="background:#5b3a99" href="https://zipasaurus.itch.io/">PLAY MY GAMES</a>
+    <a class="btn88" style="background:#ff6600" href="dj.html">DJ ZONE</a>
+    <a class="btn88" style="background:#1668b4" href="assets.html">3D STUFF</a>
+    <a class="btn88" style="background:#4a9e06" href="press.html">PRESS / CV</a>
+  </div>
+  <p>© 2006–2026 Zipasaurus. Hand-coded with love and too much caffeine. Best viewed at 1024×768. <span class="accent">Status: online-ish</span></p>
+  <p class="scribble">thanks for stopping by!! — Zip 🦖</p>
 </footer>
-
 </div>
 </body>
 </html>

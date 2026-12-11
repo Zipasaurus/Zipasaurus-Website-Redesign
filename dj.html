@@ -1,98 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zipasaurus DJ Zone: Explore my OldSkool, techno, DnB, and house tracks, VRChat rave events, and music platforms!">
-  <meta name="keywords" content="DJ, techno, DnB, house, OldSkool, VRChat, music, Zipasaurus">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>DJ Zone • Zipasaurus 🦖</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DJ Zone • Zipasaurus</title>
+<meta name="description" content="DJ Zone — mixes and music by Zipasaurus.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
-  <style>
-    /* --- DJ ZONE SPECIFIC STYLES --- */
-    .music-player {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      background: #111;
-      margin-top: 15px;
-    }
-    .music-player iframe {
-      width: 100%;
-      height: 320px; /* Visual player height */
-      display: block;
-      border: none;
-    }
-  </style>
 </head>
 <body>
+<div class="container">
+<div class="top-bar">
+  <div class="logo">ZIPASAURUS <span class="sub">~*~ rawr ~*~</span></div>
+  <nav class="nav-links"><a href="index.html">Home</a><a href="Projects.html">Games</a><a href="dj.html" class="active">Music</a><a href="assets.html">3D Stuff</a><a href="about.html">About</a><a href="Socials.html">Contact</a></nav>
+</div>
+<div class="marquee" aria-hidden="true"><span class="track">★ WELCOME TO MY PAGE ★ NEW GAME: NAGUKAB — PLAY IT FREE ON ITCH.IO ★ NOW DJING: HAPPY HARDCORE MIX ★ SIGN MY GUESTBOOK (DM ME) ★ BEST VIEWED WITH THE SOUND ON ★</span></div>
 
-  <div class="container">
-    
-    <!-- Navigation -->
-    <div class="top-bar">
-      <div class="logo">ZIPASAURUS <span class="sub">// game dev</span></div>
-      <nav class="nav-links">
-    <a href="index.html">./home</a>
-    <a href="Projects.html">./projects</a>
-    <a href="about.html">./about</a>
-    <a href="dj.html" class="active">./dj-zone</a>
-    <a href="Socials.html">./contact</a>
-  </nav>
-    </div>
+<h1 class="profile-name">DJ Zone 🎧</h1>
+<p class="tagline">oldskool techno · dnb · house · happy hardcore</p>
 
-    <!-- Intro Section -->
-    <section>
-      <div class="prompt">run ./dj-zone/mix.exe<span class="cursor"></span></div>
-      <h1>DJ ZONE </h1>
-      <p class="muted">OldSkool Techno • DnB • House • VRChat Raves</p>
-    </section>
+<div class="panel">
+  <div class="ms-head">Now playing</div>
+  <p>I mix to make people move — gritty drum &amp; bass, euphoric house, happy hardcore — including sets at VRChat raves. I'm learning music production too, so expect original tracks eventually.</p>
+</div>
 
-    <!-- About Section -->
-    <section>
-      <div class="prompt">cat ./dj-zone/about.txt</div>
-      <div class="block">
-        <h2>About My DJing</h2>
-        <p>I'm a 20 year-old UK DJ obsessed with OldSkool sounds from the 80s to 2000s — techno, DnB, and house are my jam. I spin at VRChat raves and love bringing that raw club energy to the virtual world.</p>
-        <p>Whether it's gritty drum & bass, euphoric house, or happy hardcore, I mix to make people move. Currently learning music production too.</p>
-      </div>
-    </section>
-
-    <!-- Mixes Section -->
-    <section>
-      <div class="prompt">ls ./dj-zone/mixes</div>
-      <h2>Audio log</h2>
-      <div class="audio-log"><p><strong>Happy Hardcore Mix</strong> <span class="muted">· 42:41 · happy hardcore</span></p><div class="tags"><span class="tag">Happy Hardcore</span><span class="tag">OldSkool</span><span class="tag">VRChat rave energy</span></div></div>
-      
-      <!-- SoundCloud Embed (Color changed to Gruvbox green: b8bb26) -->
-      <div class="music-player">
-        <iframe width="100%" height="320" scrolling="no" frameborder="no" allow="autoplay" 
-          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2046907200&color=57d7ff&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
-        </iframe>
-      </div>
-    </section>
-
-    <!-- Connect Section -->
-    <section>
-      <div class="prompt">cat ./dj-zone/links.txt</div>
-      <h2>Connect With My Music</h2>
-      <p class="muted">Follow me on these platforms for the latest mixes and updates:</p>
-      <div class="tags">
-        <span class="tag"><a href="https://open.spotify.com/user/9psov2osd8lh0ktwo0h7qua68" style="border:none; padding:0;"><img class="social-icon" src="https://cdn.simpleicons.org/spotify" alt="" width="22" height="22" loading="lazy">Spotify</a></span>
-        <span class="tag"><a href="https://soundcloud.com/zipasaurus" style="border:none; padding:0;"><img class="social-icon" src="https://cdn.simpleicons.org/soundcloud" alt="" width="22" height="22" loading="lazy">SoundCloud</a></span>
-        <span class="tag"><a href="https://www.youtube.com/@zipasaurus" style="border:none; padding:0;"><img class="social-icon" src="https://cdn.simpleicons.org/youtube" alt="" width="22" height="22" loading="lazy">YouTube</a></span>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <p>Coded with Qwen Studio</p>
-      <p>System status: <span class="accent">Online</span> | Last commit: Sept 2026</p>
-    </footer>
-
+<div class="panel">
+  <div class="ms-head">♪ Audio log</div>
+  <p><strong>Happy Hardcore Mix</strong> <span class="muted">· 42:41 · happy hardcore</span></p>
+  <div class="tags"><span class="tag">Happy Hardcore</span><span class="tag">OldSkool</span><span class="tag">Rave energy</span></div>
+  <div class="music-player">
+    <iframe width="100%" height="320" scrolling="no" frameborder="no" allow="autoplay" title="Happy Hardcore Mix on SoundCloud"
+      src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2046907200&color=ff6600&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
   </div>
+</div>
 
+<div class="panel">
+  <div class="ms-head">Find my music</div>
+  <div class="social-row">
+    <a href="https://soundcloud.com/zipasaurus"><img class="social-icon" src="https://cdn.simpleicons.org/soundcloud" alt="" width="20" height="20" loading="lazy">SoundCloud</a>
+    <a href="https://open.spotify.com/user/9psov2osd8lh0ktwo0h7qua68"><img class="social-icon" src="https://cdn.simpleicons.org/spotify" alt="" width="20" height="20" loading="lazy">Spotify</a>
+    <a href="https://www.youtube.com/@zipasaurus"><img class="social-icon" src="https://cdn.simpleicons.org/youtube" alt="" width="20" height="20" loading="lazy">YouTube</a>
+  </div>
+  <p class="scribble">booking a VRChat rave? my DMs are open → <a href="Socials.html">contact page</a></p>
+</div>
+
+<footer>
+  <div class="webring">~*~ <a href="index.html">« prev</a> | <a href="Projects.html">random game</a> | <a href="Socials.html">next »</a> ~*~ part of the <b>UK Game Dev Webring</b> (population: me, so far)</div>
+  <div>
+    <a class="btn88" style="background:#5b3a99" href="https://zipasaurus.itch.io/">PLAY MY GAMES</a>
+    <a class="btn88" style="background:#ff6600" href="dj.html">DJ ZONE</a>
+    <a class="btn88" style="background:#1668b4" href="assets.html">3D STUFF</a>
+    <a class="btn88" style="background:#4a9e06" href="press.html">PRESS / CV</a>
+  </div>
+  <p>© 2006–2026 Zipasaurus. Hand-coded with love and too much caffeine. Best viewed at 1024×768. <span class="accent">Status: online-ish</span></p>
+  <p class="scribble">thanks for stopping by!! — Zip 🦖</p>
+</footer>
+</div>
 </body>
 </html>

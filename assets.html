@@ -3,73 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Assets • Zipasaurus 🦖</title>
-<meta name="description" content="Zipasaurus 3D assets — interactive Blender models with real topology wireframe overlay.">
+<title>3D Stuff • Zipasaurus</title>
+<meta name="description" content="Interactive 3D model viewer with real topology wireframe overlay, by Zipasaurus.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
-{
-  "imports": {
-    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-  }
-}
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
 </script>
 </head>
 <body>
 <div class="container">
-
 <div class="top-bar">
-  <div class="logo">ZIPASAURUS <span class="sub">// game dev</span></div>
-  <nav class="nav-links">
-    <a href="index.html">./home</a>
-    <a href="Projects.html">./projects</a>
-    <a href="about.html">./about</a>
-    <a href="dj.html">./dj-zone</a>
-    <a href="Socials.html">./contact</a>
-  </nav>
+  <div class="logo">ZIPASAURUS <span class="sub">~*~ rawr ~*~</span></div>
+  <nav class="nav-links"><a href="index.html">Home</a><a href="Projects.html">Games</a><a href="dj.html">Music</a><a href="assets.html" class="active">3D Stuff</a><a href="about.html">About</a><a href="Socials.html">Contact</a></nav>
 </div>
+<div class="marquee" aria-hidden="true"><span class="track">★ 3D STUFF ★ DRAG TO SPIN THE TREE ★ OVERLAY MODE = TOPOLOGY ON THE SOLID MODEL ★ MADE IN BLENDER ★</span></div>
 
-<section>
-  <div class="prompt">ls ./3d-assets --models<span class="cursor"></span></div>
-  <h1>3D Assets</h1>
-  <p class="muted">Interactive Blender models. Drag to rotate, scroll or pinch to zoom. Use the view modes to inspect the mesh itself — <strong>Overlay</strong> draws the model’s real topology edges on top of the solid surface, <strong>Topology</strong> shows edges only, and <strong>Triangles</strong> shows the full triangulation.</p>
-</section>
+<h1 class="profile-name">3D Stuff 🧊</h1>
+<p class="tagline">spin the tree. look at its bones. (the topology is real!!)</p>
 
-<section>
-  <div class="prompt">open ./3d-assets/tree.glb --topology</div>
-  <h2>Tree — topology viewer</h2>
-  <div class="viewer-shell">
-    <div class="viewer-toolbar" role="group" aria-label="Viewer mode">
-      <button class="mode-btn active" data-mode="overlay">Overlay</button>
-      <button class="mode-btn" data-mode="solid">Solid</button>
-      <button class="mode-btn" data-mode="topology">Topology</button>
-      <button class="mode-btn" data-mode="triangles">Triangles</button>
-      <span class="spacer"></span>
-      <button class="mode-btn" id="reset-view">Reset view</button>
-    </div>
+<div class="panel">
+  <div class="ms-head">TestTree — interactive viewer</div>
+  <p>Drag to orbit, scroll to zoom. <b>Overlay</b> draws the model's actual topology edges on top of the solid surface; <b>Topology</b> shows the edge flow on its own; <b>Triangles</b> shows every triangle in the mesh.</p>
+  <div class="viewer-controls" role="group" aria-label="Viewer modes">
+    <button class="mode-btn active" data-mode="overlay">Overlay</button>
+    <button class="mode-btn" data-mode="solid">Solid</button>
+    <button class="mode-btn" data-mode="topology">Topology</button>
+    <button class="mode-btn" data-mode="triangles">Triangles</button>
+    <button class="mode-btn" id="reset-view">Reset view</button>
+  </div>
+  <div class="viewer-wrap">
     <div id="viewer-load" style="padding:28px 18px;text-align:center">
-      <p class="muted">Interactive viewer with topology overlay. The model file is 12.7 MB, so it loads only when you ask.</p>
-      <button class="btn btn-primary" id="load-viewer">Load 3D viewer</button>
+      <p class="muted">The model file is 12.7 MB, so the viewer loads only when you ask. (Very considerate. Very 2006 dial-up energy.)</p>
+      <button class="btn" id="load-viewer">▶ Load 3D viewer</button>
     </div>
     <canvas id="topo-canvas" aria-label="Interactive 3D model viewer" hidden></canvas>
-    <div class="viewer-status" id="viewer-status">Viewer not loaded yet — press “Load 3D viewer”.</div>
   </div>
-  <div class="stat-grid" id="model-stats" hidden>
-    <div class="stat"><div class="num" id="stat-verts">–</div><div class="lbl">vertices</div></div>
-    <div class="stat"><div class="num" id="stat-tris">–</div><div class="lbl">triangles</div></div>
-    <div class="stat"><div class="num" id="stat-edges">–</div><div class="lbl">topology edges</div></div>
-    <div class="stat"><div class="num" id="stat-meshes">–</div><div class="lbl">meshes</div></div>
+  <div class="viewer-status" id="viewer-status">Viewer not loaded yet — press "Load 3D viewer".</div>
+  <div class="stats" id="model-stats" hidden>
+    <span>Vertices <b id="stat-verts">—</b></span>
+    <span>Triangles <b id="stat-tris">—</b></span>
+    <span>Topology edges <b id="stat-edges">—</b></span>
+    <span>Meshes <b id="stat-meshes">—</b></span>
   </div>
-  <p class="muted">Topology edges are generated from the model’s actual geometry (feature edges above a 15° angle), then rendered on top of the solid mesh with depth offset so they sit cleanly on the surface. <a href="models/Tree.glb">Download Tree.glb</a></p>
-</section>
-
-<footer>
-  <p>ZIPASAURUS — game developer. <span class="accent">System status: Online</span></p>
-</footer>
-
 </div>
 
+<div class="panel">
+  <div class="ms-head">About this model</div>
+  <p>TestTree is a Blender tree model — and a chunky one: the file actually contains 246,350 triangles, whatever the old version of this page claimed. A lighter web version is on the to-do list.</p>
+  <p class="scribble">more models coming when I finish them. the lab is <span class="blink">under construction</span> forever, as is tradition.</p>
+  <div class="uc"><span>🚧 UNDER CONSTRUCTION 🚧</span></div>
+</div>
 <script type="module">
 const canvas = document.getElementById('topo-canvas');
 const statusEl = document.getElementById('viewer-status');
@@ -128,7 +112,7 @@ function initViewer(THREE, OrbitControls, GLTFLoader) {
     mode = next;
     document.querySelectorAll('.mode-btn[data-mode]').forEach(b =>
       b.classList.toggle('active', b.dataset.mode === mode));
-    solidMeshes.forEach(m => { m.visible = mode !== 'topology'; });
+    solidMeshes.forEach(m => { const mats = Array.isArray(m.material) ? m.material : [m.material]; mats.forEach(mt => { if (mt) mt.visible = mode !== 'topology'; }); });
     topoLines.forEach(l => { l.visible = (mode === 'overlay' || mode === 'topology'); });
     triLines.forEach(l => { l.visible = (mode === 'triangles'); });
   }
@@ -219,5 +203,11 @@ function initViewer(THREE, OrbitControls, GLTFLoader) {
   });
 }
 </script>
+<footer>
+  <div class="webring">~*~ <a href="index.html">« prev</a> | <a href="Projects.html">random game</a> | <a href="Socials.html">next »</a> ~*~ part of the <b>UK Game Dev Webring</b> (population: me, so far)</div>
+  <p>© 2006–2026 Zipasaurus. Hand-coded with love and too much caffeine. <span class="accent">Status: online-ish</span></p>
+  <p class="scribble">thanks for stopping by!! — Zip 🦖</p>
+</footer>
+</div>
 </body>
 </html>
