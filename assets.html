@@ -1,339 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Zipasaurus 3D Assets - Blender models and 3D artwork">
-  <link rel="icon" type="image/x-icon" href="/images/PageIcon.ico">
-  <title>3D Assets • Zipasaurus 🦖</title>
-  
-  <!-- External Stylesheet -->
-  <link rel="stylesheet" href="style.css">
-  
-  <!-- 3D Viewer Scripts -->
-  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-
-  <style>
-    /* --- ASSETS PAGE SPECIFIC STYLES --- */
-    model-viewer {
-      width: 100%;
-      height: 300px;
-      background: #1d2021; /* Gruvbox dark background for viewer */
-      border-radius: 4px;
-      --poster-color: transparent;
-    }
-    model-viewer::part(default-progress-bar) {
-      background-color: var(--accent);
-      height: 3px;
-    }
-    
-    .asset-actions {
-      margin-top: 15px;
-      padding-top: 15px;
-      border-top: 1px solid var(--border);
-    }
-    
-    .asset-btn {
-      display: inline-block;
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 8px 16px;
-      border-radius: 4px;
-      font-family: var(--font);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-decoration: none;
-    }
-    .asset-btn:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    /* Wireframe Modal */
-    .wireframe-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(40, 40, 40, 0.95);
-      z-index: 2000;
-      justify-content: center;
-      align-items: center;
-      backdrop-filter: blur(5px);
-    }
-    .wireframe-modal.active {
-      display: flex;
-    }
-    .wireframe-container {
-      width: 90%;
-      max-width: 900px;
-      height: 70vh;
-      background: var(--bg);
-      border: 2px solid var(--accent);
-      border-radius: 4px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .wireframe-header {
-      padding: 12px 20px;
-      background: rgba(0, 0, 0, 0.2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .wireframe-title {
-      font-size: 1rem;
-      font-weight: bold;
-      color: var(--accent);
-      font-family: var(--font);
-    }
-    .wireframe-close {
-      background: transparent;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      width: 32px;
-      height: 32px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-      font-family: var(--font);
-    }
-    .wireframe-close:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
-    #wireframe-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      flex-grow: 1;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Assets • Zipasaurus 🦖</title>
+<meta name="description" content="Zipasaurus 3D assets — interactive Blender models with real topology wireframe overlay.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body>
+<div class="container">
 
-  <div class="container">
-    
-    <!-- Navigation -->
-    <div class="top-bar">
-      <div class="logo">zipasaurus@portfolio:~$</div>
-      <nav class="nav-links">
-        <a href="index.html">./about</a>
-        <a href="Projects.html">./projects</a>
-        <a href="Setup.html">./setup</a>
-        <a href="Socials.html">./socials</a>
-        <a href="Gallery.html">./gallery</a>
-        <a href="dj.html">./dj-zone</a>
-        <a href="GDD.html">./gdd</a>
-        <a href="assets.html" class="active">./3d-assets</a>
-        <a href="watchlist.html">./watchlist</a>
-        <a href="NoteTaker/index.html">./planner</a>
-      </nav>
+<div class="top-bar">
+  <div class="logo">ZIPASAURUS <span class="sub">// game dev</span></div>
+  <nav class="nav-links">
+    <a href="index.html">./home</a>
+    <a href="Projects.html">./projects</a>
+    <a href="about.html">./about</a>
+    <a href="dj.html">./dj-zone</a>
+    <a href="Socials.html">./contact</a>
+  </nav>
+</div>
+
+<section>
+  <div class="prompt">ls ./3d-assets --models<span class="cursor"></span></div>
+  <h1>3D Assets</h1>
+  <p class="muted">Interactive Blender models. Drag to rotate, scroll or pinch to zoom. Use the view modes to inspect the mesh itself — <strong>Overlay</strong> draws the model’s real topology edges on top of the solid surface, <strong>Topology</strong> shows edges only, and <strong>Triangles</strong> shows the full triangulation.</p>
+</section>
+
+<section>
+  <div class="prompt">open ./3d-assets/tree.glb --topology</div>
+  <h2>Tree — topology viewer</h2>
+  <div class="viewer-shell">
+    <div class="viewer-toolbar" role="group" aria-label="Viewer mode">
+      <button class="mode-btn active" data-mode="overlay">Overlay</button>
+      <button class="mode-btn" data-mode="solid">Solid</button>
+      <button class="mode-btn" data-mode="topology">Topology</button>
+      <button class="mode-btn" data-mode="triangles">Triangles</button>
+      <span class="spacer"></span>
+      <button class="mode-btn" id="reset-view">Reset view</button>
     </div>
-
-    <!-- Intro Section -->
-    <section>
-      <div class="prompt">ls ./3d-assets --models<span class="cursor"></span></div>
-      <h1>3D ASSETS 🧊</h1>
-      <p class="muted">Interactive 3D models created in Blender. Drag to rotate, scroll to zoom.</p>
-    </section>
-
-    <!-- Models Grid -->
-    <section>
-      <div class="prompt">cat ./3d-assets/library.json</div>
-      <h2>My Models</h2>
-      
-      <div class="grid">
-        <!-- ASSET 1 -->
-        <div class="grid-item">
-          <model-viewer
-            src="models/Tree.glb"
-            alt="Tree"
-            auto-rotate
-            camera-controls
-            shadow-intensity="1"
-            interaction-prompt="none">
-          </model-viewer>
-          
-          <div style="padding: 15px;">
-            <h3>🌳 Tree</h3>
-            <p class="muted">TestTree</p>
-            
-            <div class="asset-actions">
-              <button class="asset-btn" onclick="openWireframe('models/Tree.glb', 'Tree')">🔺 Wireframe View</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Add more asset cards here following the same structure -->
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <p>Coded with Qwen Studio</p>
-      <p>System status: <span class="accent">Online</span> | Last commit: Sept 2026</p>
-    </footer>
-
+    <canvas id="topo-canvas" aria-label="Interactive 3D model viewer"></canvas>
+    <div class="viewer-status" id="viewer-status">Loading model…</div>
   </div>
-
-  <!-- Wireframe Modal -->
-  <div class="wireframe-modal" id="wireframe-modal" onclick="if(event.target === this) closeWireframe()">
-    <div class="wireframe-container" onclick="event.stopPropagation()">
-      <div class="wireframe-header">
-        <div class="wireframe-title" id="wireframe-title">Wireframe View</div>
-        <button class="wireframe-close" onclick="closeWireframe()">×</button>
-      </div>
-      <canvas id="wireframe-canvas"></canvas>
-    </div>
+  <div class="stat-grid" id="model-stats" hidden>
+    <div class="stat"><div class="num" id="stat-verts">–</div><div class="lbl">vertices</div></div>
+    <div class="stat"><div class="num" id="stat-tris">–</div><div class="lbl">triangles</div></div>
+    <div class="stat"><div class="num" id="stat-edges">–</div><div class="lbl">topology edges</div></div>
+    <div class="stat"><div class="num" id="stat-meshes">–</div><div class="lbl">meshes</div></div>
   </div>
+  <p class="muted">Topology edges are generated from the model’s actual geometry (feature edges above a 15° angle), then rendered on top of the solid mesh with depth offset so they sit cleanly on the surface. <a href="models/Tree.glb">Download Tree.glb</a></p>
+</section>
 
-  <script>
-    // Wireframe Viewer Logic
-    let wireframeScene, wireframeCamera, wireframeRenderer, wireframeControls;
-    let wireframeAnimationId;
+<footer>
+  <p>ZIPASAURUS — game developer. <span class="accent">System status: Online</span></p>
+</footer>
 
-    function openWireframe(modelUrl, modelName) {
-      document.getElementById('wireframe-modal').classList.add('active');
-      document.getElementById('wireframe-title').textContent = modelName + ' - Wireframe';
-      document.body.style.overflow = 'hidden';
+</div>
 
-      const canvas = document.getElementById('wireframe-canvas');
-      const container = canvas.parentElement;
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-      // Setup Three.js
-      wireframeScene = new THREE.Scene();
-      wireframeScene.background = new THREE.Color(0x282828); // Gruvbox bg
+const canvas = document.getElementById('topo-canvas');
+const statusEl = document.getElementById('viewer-status');
+const statsEl = document.getElementById('model-stats');
 
-      wireframeCamera = new THREE.PerspectiveCamera(
-        45,
-        container.clientWidth / container.clientHeight,
-        0.1,
-        1000
-      );
-      wireframeCamera.position.set(3, 2, 5);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a0f16);
 
-      wireframeRenderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-      wireframeRenderer.setSize(container.clientWidth, container.clientHeight);
-      wireframeRenderer.setPixelRatio(window.devicePixelRatio);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-      // Controls
-      wireframeControls = new THREE.OrbitControls(wireframeCamera, wireframeRenderer.domElement);
-      wireframeControls.enableDamping = true;
-      wireframeControls.dampingFactor = 0.05;
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
 
-      // Lighting
-      const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-      wireframeScene.add(ambientLight);
+scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(5, 10, 7);
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x57d7ff, 0.7);
+rim.position.set(-6, 4, -6);
+scene.add(rim);
+scene.add(new THREE.GridHelper(20, 20, 0x2fbf71, 0x233448));
 
-      const dirLight = new THREE.DirectionalLight(0xb8bb26, 1); // Gruvbox green accent
-      dirLight.position.set(5, 10, 7);
-      wireframeScene.add(dirLight);
+const topoMat = new THREE.LineBasicMaterial({ color: 0x57d7ff, transparent: true, opacity: 0.95 });
+const triMat = new THREE.LineBasicMaterial({ color: 0x7cfc9b, transparent: true, opacity: 0.5 });
 
-      // Grid
-      const gridHelper = new THREE.GridHelper(20, 20, 0xb8bb26, 0x504945);
-      wireframeScene.add(gridHelper);
+let solidMeshes = [], topoLines = [], triLines = [];
+let homePos = new THREE.Vector3(4, 3, 6), homeTarget = new THREE.Vector3(0, 1, 0);
+let mode = 'overlay';
 
-      // Load model
-      const loader = new THREE.GLTFLoader();
-      loader.load(modelUrl, function(gltf) {
-        const model = gltf.scene;
-        
-        // Auto-center and scale
-        const box = new THREE.Box3().setFromObject(model);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-        
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const scale = 3 / maxDim;
-        model.scale.setScalar(scale);
-        model.position.sub(center.multiplyScalar(scale));
-        model.position.y += (size.y * scale) / 2;
+function applyMode(next) {
+  mode = next;
+  document.querySelectorAll('.mode-btn[data-mode]').forEach(b =>
+    b.classList.toggle('active', b.dataset.mode === mode));
+  const showSolid = mode !== 'topology';
+  solidMeshes.forEach(m => { m.visible = showSolid; });
+  topoLines.forEach(l => { l.visible = (mode === 'overlay' || mode === 'topology'); });
+  triLines.forEach(l => { l.visible = (mode === 'triangles'); });
+}
+document.querySelectorAll('.mode-btn[data-mode]').forEach(b =>
+  b.addEventListener('click', () => applyMode(b.dataset.mode)));
+document.getElementById('reset-view').addEventListener('click', () => {
+  camera.position.copy(homePos);
+  controls.target.copy(homeTarget);
+  controls.update();
+});
 
-        // Apply wireframe material to all meshes
-        model.traverse((child) => {
-          if (child.isMesh) {
-            child.material = new THREE.MeshBasicMaterial({
-              color: 0xb8bb26, // Gruvbox green
-              wireframe: true
-            });
-          }
-        });
+function resize() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
 
-        wireframeScene.add(model);
+const loader = new GLTFLoader();
+loader.load('models/Tree.glb',
+  (gltf) => {
+    const model = gltf.scene;
+    let verts = 0, tris = 0, edges = 0;
+
+    model.traverse((child) => {
+      if (!child.isMesh || !child.geometry) return;
+      const geo = child.geometry;
+      const pos = geo.attributes.position;
+      if (!pos) return;
+      verts += pos.count;
+      tris += geo.index ? geo.index.count / 3 : pos.count / 3;
+
+      // Solid surface: push it slightly back in depth so overlay lines sit on top cleanly.
+      const mats = Array.isArray(child.material) ? child.material : [child.material];
+      mats.forEach(m => {
+        if (!m) return;
+        m.polygonOffset = true;
+        m.polygonOffsetFactor = 1;
+        m.polygonOffsetUnits = 1;
       });
+      solidMeshes.push(child);
 
-      // Animation loop
-      function animate() {
-        wireframeAnimationId = requestAnimationFrame(animate);
-        wireframeControls.update();
-        wireframeRenderer.render(wireframeScene, wireframeCamera);
-      }
-      animate();
+      // Real topology: feature edges derived from the mesh geometry itself.
+      const topoGeo = new THREE.EdgesGeometry(geo, 15);
+      edges += topoGeo.attributes.position.count / 2;
+      const topo = new THREE.LineSegments(topoGeo, topoMat);
+      topo.renderOrder = 2;
+      child.add(topo);
+      topoLines.push(topo);
 
-      // Handle resize
-      window.addEventListener('resize', handleWireframeResize);
-    }
-
-    function handleWireframeResize() {
-      if (!wireframeRenderer) return;
-      const container = document.getElementById('wireframe-canvas').parentElement;
-      wireframeCamera.aspect = container.clientWidth / container.clientHeight;
-      wireframeCamera.updateProjectionMatrix();
-      wireframeRenderer.setSize(container.clientWidth, container.clientHeight);
-    }
-
-    function closeWireframe() {
-      document.getElementById('wireframe-modal').classList.remove('active');
-      document.body.style.overflow = '';
-      
-      if (wireframeAnimationId) {
-        cancelAnimationFrame(wireframeAnimationId);
-      }
-      
-      if (wireframeRenderer) {
-        wireframeRenderer.dispose();
-      }
-      
-      window.removeEventListener('resize', handleWireframeResize);
-      
-      wireframeScene = null;
-      wireframeCamera = null;
-      wireframeRenderer = null;
-      wireframeControls = null;
-    }
-
-    // Close on escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('wireframe-modal').classList.contains('active')) {
-        closeWireframe();
-      }
+      // Full triangulation wireframe.
+      const tri = new THREE.LineSegments(new THREE.WireframeGeometry(geo), triMat);
+      tri.renderOrder = 2;
+      child.add(tri);
+      triLines.push(tri);
     });
 
-    // Auto-highlight active nav link
-    document.addEventListener('DOMContentLoaded', () => {
-      const currentPath = window.location.pathname;
-      document.querySelectorAll('.nav-links a').forEach(link => {
-        link.classList.remove('active');
-        const linkHref = link.getAttribute('href');
-        if (linkHref && (currentPath.endsWith(linkHref) || (currentPath === '/' && linkHref === 'index.html'))) {
-          link.classList.add('active');
-        }
-      });
-    });
-  </script>
+    // Frame the model.
+    const box = new THREE.Box3().setFromObject(model);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const radius = Math.max(size.x, size.y, size.z) / 2 || 1;
+    model.position.sub(center);
+    model.position.y += size.y / 2;
+    scene.add(model);
 
+    const dist = radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.35;
+    homeTarget.set(0, size.y / 2, 0);
+    homePos.set(dist * 0.7, size.y / 2 + dist * 0.35, dist * 0.85);
+    camera.position.copy(homePos);
+    controls.target.copy(homeTarget);
+    controls.update();
+
+    const fmt = n => Math.round(n).toLocaleString('en-GB');
+    document.getElementById('stat-verts').textContent = fmt(verts);
+    document.getElementById('stat-tris').textContent = fmt(tris);
+    document.getElementById('stat-edges').textContent = fmt(edges);
+    document.getElementById('stat-meshes').textContent = fmt(solidMeshes.length);
+    statsEl.hidden = false;
+    statusEl.textContent = 'Tree.glb loaded — drag to orbit. Overlay mode draws topology edges on the solid surface.';
+    applyMode('overlay');
+  },
+  (evt) => {
+    if (evt.total) statusEl.textContent = 'Loading model… ' + Math.round(evt.loaded / evt.total * 100) + '%';
+  },
+  (err) => {
+    statusEl.innerHTML = '<span class="err">Could not load models/Tree.glb.</span> Check the file exists in the models folder, then reload.';
+    console.error(err);
+  }
+);
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+});
+</script>
 </body>
 </html>
