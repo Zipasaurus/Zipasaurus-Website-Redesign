@@ -144,3 +144,17 @@ button{font-family:var(--mono)}
 .social-list li{display:flex;align-items:center;gap:4px;margin:.55em 0}
 .social-list .muted{margin-left:6px}
 .btn .social-icon{vertical-align:-6px}
+
+/* Research pass: proof chips, meta lines, social row, timeline, audio log */
+.meta-line{font-family:var(--mono); font-size:.85rem; color:var(--muted)}
+.proof-chip{display:inline-block; font-family:var(--mono); font-size:.78rem; color:#06210f; background:var(--amber); border-radius:999px; padding:3px 10px; font-weight:700}
+.play .btn{display:block; text-align:center}
+.social-row{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px}
+.social-row a{display:inline-flex; align-items:center; gap:2px; font-family:var(--mono); font-size:.92rem; color:var(--ink); border:1px solid var(--line); background:var(--panel); border-radius:999px; padding:8px 14px}
+.social-row a:hover{text-decoration:none; border-color:var(--green)}
+.timeline{border-left:2px solid var(--line); margin:10px 0 0 8px; padding-left:22px}
+.timeline .entry{position:relative; margin:0 0 20px}
+.timeline .entry::before{content:""; position:absolute; left:-29px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px #0b0f14}
+.timeline .when{font-family:var(--mono); color:var(--amber); font-size:.88rem; text-transform:uppercase; letter-spacing:.08em}
+.audio-log .tags{margin-top:8px}
+@media (prefers-reduced-motion:reduce){ body::before{display:none} .btn:hover{transform:none} }
