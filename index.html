@@ -7,6 +7,8 @@
 <meta name="description" content="Zipasaurus — UK game developer. Play my games, hear my mixes, poke my 3D models.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="Zipasaurus bulletins" href="feed.xml">
+<script>try{var t=localStorage.getItem("zip-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
 <div class="container">
@@ -73,7 +75,8 @@
     <div class="panel updates-panel">
       <div class="ms-head">Site updates</div>
       <ul class="updates">
-        <li><b>11 Dec 2026</b> — rebuilt the whole site MySpace-style. <span class="new-badge blink">NEW</span></li>
+        <li><b>11 Dec 2026</b> — v3: live Bluesky wall, layout switcher, poke button, bulletins + RSS. <span class="new-badge blink">NEW</span></li>
+        <li><b>11 Dec 2026</b> — v2: rebuilt MySpace-style (v1 HUD looked too generated, retired).</li>
         <li><b>Dec 2026</b> — Nagukab shipped; Happy Hardcore Mix uploaded.</li>
         <li><b>2026</b> — five games live on itch.io. The lab keeps growing.</li>
       </ul>
@@ -90,6 +93,17 @@
       <p>I'm currently a games design student at university, working towards my own little studio called <b>Aphantasia</b>. I spent four years in a corporate job first — it wasn't for me, so now I make games instead. Plan: finish uni, do a masters abroad, keep shipping small sharp games the whole way.</p>
       <p><span class="sticker">5 games shipped!</span> <span class="sticker pink">jam gremlin</span> <span class="sticker lime">also DJs</span></p>
       <p><a class="btn" href="Projects.html">▶ Play my games</a> <a class="btn btn-blue" href="Socials.html">Say hi</a></p>
+    </div>
+
+    <div class="panel featured-panel">
+      <div class="ms-head">★ Featured game</div>
+      <div class="facade">
+        <div class="cover cover-nagukab" style="height:170px"><span class="tape"></span>🦖</div>
+        <h3>Nagukab</h3>
+        <p class="meta-line">3D adventure · Unity · free in your browser</p>
+        <p><a class="btn big-play" href="https://zipasaurus.itch.io/nagukab" target="_blank" rel="noopener">▶ Play Nagukab</a></p>
+        <p class="muted">Opens on itch.io — no download, no sign-up needed to play.</p>
+      </div>
     </div>
 
     <div class="panel top-panel">
@@ -118,11 +132,12 @@
     </div>
 
     <div class="blog-post">
-      <div class="bhead"><span class="bt">Latest blog entries</span><span class="bd">[view all]</span></div>
+      <div class="bhead"><span class="bt">Bulletins</span><span class="bd">[<a href="feed.xml" style="color:#ffe94d">RSS</a>]</span></div>
       <div class="bbody">
-        <p>• <b>Shipped Nagukab</b> — my "Less Is More" jam game. Every asset and animation by me. <a href="Projects.html">Play it</a></p>
-        <p>• <b>40 hours, one haunted dungeon</b> — Dungeons with a Pinch of Magic, built for The Soapbox Jam.</p>
-        <p>• <b>New mix up</b> — Happy Hardcore Mix, 42 minutes of rave energy. <a href="dj.html">Listen</a></p>
+        <div class="bulletin"><span class="bdate">11 Dec 2026</span> — <b>Site rebuilt, MySpace-style.</b> New profile, live Bluesky wall, layout switcher. The old terminal site served me well; this one has more glitter.</div>
+        <div class="bulletin"><span class="bdate">Dec 2026</span> — <b>Shipped Nagukab</b> — my "Less Is More" jam game. Every asset and animation by me. <a href="Projects.html">Play it</a></div>
+        <div class="bulletin"><span class="bdate">2026</span> — <b>40 hours, one haunted dungeon</b> — Dungeons with a Pinch of Magic, built for The Soapbox Jam.</div>
+        <div class="bulletin"><span class="bdate">2026</span> — <b>New mix up</b> — Happy Hardcore Mix, 42 minutes of rave energy. <a href="dj.html">Listen</a></div>
       </div>
       <div class="bfoot">Posted by Zipasaurus · Mood: productive · Music: happy hardcore</div>
     </div>
@@ -189,8 +204,38 @@
     var g = games[Math.floor(Math.random()*games.length)];
     window.location.href = 'https://zipasaurus.itch.io/' + g;
   });
+  // layout switcher
+  var themeBtns = document.querySelectorAll('[data-theme-btn]');
+  function setTheme(name){
+    if(name==='classic'){ delete document.documentElement.dataset.theme; }
+    else { document.documentElement.dataset.theme = name; }
+    try{ localStorage.setItem('zip-theme', name); }catch(e){}
+    themeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.themeBtn===name ? 'true' : 'false'); });
+  }
+  var savedTheme = 'classic'; try{ savedTheme = localStorage.getItem('zip-theme')||'classic'; }catch(e){}
+  setTheme(savedTheme);
+  themeBtns.forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.dataset.themeBtn); }); });
+  // sparkle + ticker toggles
+  var sparklesOn = true; try{ sparklesOn = localStorage.getItem('zip-sparkles') !== '0'; }catch(e){}
+  var sparkleBtn = document.getElementById('sparkle-toggle');
+  function renderSparkleBtn(){ if(sparkleBtn){ sparkleBtn.textContent = sparklesOn ? '✨ Sparkles: on' : '✨ Sparkles: off'; sparkleBtn.setAttribute('aria-pressed', sparklesOn?'true':'false'); } }
+  renderSparkleBtn();
+  if(sparkleBtn) sparkleBtn.addEventListener('click', function(){
+    sparklesOn = !sparklesOn;
+    try{ localStorage.setItem('zip-sparkles', sparklesOn?'1':'0'); }catch(e){}
+    renderSparkleBtn();
+    var cv = document.getElementById('sparkle-canvas'); if(cv) cv.style.display = sparklesOn ? '' : 'none';
+  });
+  var tickerBtn = document.getElementById('ticker-toggle'), tickerPaused = false;
+  if(tickerBtn) tickerBtn.addEventListener('click', function(){
+    tickerPaused = !tickerPaused;
+    var track = document.querySelector('.marquee .track');
+    if(track) track.style.animationPlayState = tickerPaused ? 'paused' : '';
+    tickerBtn.textContent = tickerPaused ? '▶ Play ticker' : '⏸ Pause ticker';
+    tickerBtn.setAttribute('aria-pressed', tickerPaused?'true':'false');
+  });
   // sparkle cursor trail
-  if(!reduced && window.matchMedia('(pointer:fine)').matches){
+  if(!reduced && sparklesOn && window.matchMedia('(pointer:fine)').matches){
     var cv = document.createElement('canvas'); cv.id='sparkle-canvas'; document.body.appendChild(cv);
     var ctx = cv.getContext('2d'); var parts = [];
     function size(){ cv.width = innerWidth; cv.height = innerHeight; } size(); addEventListener('resize', size);
@@ -269,6 +314,13 @@
     <a class="btn88" style="background:#ff6600" href="dj.html">DJ ZONE</a>
     <a class="btn88" style="background:#1668b4" href="assets.html">3D STUFF</a>
     <a class="btn88" style="background:#4a9e06" href="press.html">PRESS / CV</a>
+  </div>
+  <p>Neighbours (sites I like):</p>
+  <div class="neighbours" style="justify-content:center">
+    <a class="btn88" style="background:#d63384" href="https://nomnomnami.com/">NOMNOMNAMI</a>
+    <a class="btn88" style="background:#2e7d32" href="https://neocities.org/">NEOCITIES</a>
+    <a class="btn88" style="background:#111" href="https://www.derekyu.com/">DEREK YU</a>
+    <a class="btn88" style="background:#6d3bd1" href="https://petrapixel.neocities.org/">PETRAPIXEL</a>
   </div>
   <p>© 2006–2026 Zipasaurus. Hand-coded with love and too much caffeine. Best viewed at 1024×768. <span class="accent">Status: online-ish</span></p>
   <p class="scribble">thanks for stopping by!! — Zip 🦖</p>

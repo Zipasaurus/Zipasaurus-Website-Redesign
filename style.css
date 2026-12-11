@@ -30,14 +30,14 @@ h1{font-size:2rem} h2{font-size:1.35rem} h3{font-size:1.05rem}
 
 /* MySpace top bar */
 .top-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
-  background:#003399; border:1px solid #001f5c; padding:10px 14px}
+  background:var(--blue); border:1px solid #001f5c; padding:10px 14px}
 .logo{font-family:'Press Start 2P',monospace; font-size:16px; letter-spacing:.02em; color:#fff}
 .logo .sub{color:var(--pink); font-size:.95rem; font-family:var(--hand)}
 .nav-links{display:flex; flex-wrap:wrap; gap:4px}
 .nav-links a{color:#fff; text-decoration:none; font-weight:bold; font-size:.85rem; padding:6px 10px;
-  background:#3366cc; border:1px solid #1c458a}
-.nav-links a:hover{background:#ff6600; color:#fff}
-.nav-links a.active{background:#ff6600}
+  background:var(--nav); border:1px solid #1c458a}
+.nav-links a:hover{background:var(--orange); color:#fff}
+.nav-links a.active{background:var(--orange)}
 
 /* Marquee ticker */
 .marquee{overflow:hidden; background:#000; border:2px inset var(--line); margin:12px 0; padding:6px 0; white-space:nowrap}
@@ -47,8 +47,8 @@ h1{font-size:2rem} h2{font-size:1.35rem} h3{font-size:1.05rem}
 @keyframes blink{to{visibility:hidden}}
 
 /* Section headers — the orange MySpace bar */
-.ms-head{background:#ff6600; color:#fff; font-family:var(--head);
-  padding:6px 10px; font-size:1rem; border:1px solid #b34700; margin:0 0 10px}
+.ms-head{background:var(--orange); color:#fff; font-family:var(--head);
+  padding:6px 10px; font-size:1rem; border:1px solid var(--orange-d); margin:0 0 10px}
 .panel{background:var(--panel); border:1px solid var(--line); padding:14px; margin:0 0 16px}
 .panel2{background:var(--panel2); border:1px dashed var(--line); padding:12px; margin:0 0 14px}
 .prompt{font-family:var(--hand); font-size:1.25rem; color:#b34700}
@@ -93,7 +93,7 @@ h1{font-size:2rem} h2{font-size:1.35rem} h3{font-size:1.05rem}
 
 /* Chunky 2000s buttons */
 .btn{display:inline-block; font-family:var(--body); font-weight:bold; font-size:.92rem; color:#fff; text-decoration:none;
-  padding:9px 16px; border:1px solid #b34700; background:#ff6600; cursor:pointer}
+  padding:9px 16px; border:1px solid var(--orange-d); background:var(--orange); cursor:pointer}
 .btn:hover{color:#fff; filter:brightness(1.12)}
 .btn:active{filter:brightness(.92)}
 .btn-blue{border-color:#1c458a; background:#3366cc}
@@ -102,7 +102,7 @@ h1{font-size:2rem} h2{font-size:1.35rem} h3{font-size:1.05rem}
 
 /* Blog / bulletins */
 .blog-post{border:1px solid var(--line); background:#fff; margin:0 0 14px}
-.blog-post .bhead{background:#003399; padding:7px 10px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.blog-post .bhead{background:var(--blue); padding:7px 10px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap}
 .blog-post .bhead .bt{font-weight:bold; color:#fff}
 .blog-post .bhead .bd{color:#ffe94d; font-size:.82rem; font-family:var(--hand); font-size:1.05rem}
 .blog-post .bbody{padding:12px}
@@ -152,7 +152,7 @@ footer{margin-top:26px; border-top:1px solid #5b3a99; padding-top:12px; font-siz
 #topo-canvas{width:100%; height:440px; display:block}
 .viewer-controls{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0}
 .mode-btn{font-family:var(--body); font-weight:bold; font-size:.85rem; color:#fff; background:#3366cc; border:1px solid #1c458a; padding:7px 12px; cursor:pointer}
-.mode-btn.active{background:#ff6600; border-color:#b34700}
+.mode-btn.active{background:var(--orange); border-color:#b34700}
 .viewer-status{font-size:.9rem; color:var(--muted); margin:8px 0}
 .viewer-status .err{color:#ff8a8a}
 .stats{display:flex; flex-wrap:wrap; gap:14px; font-size:.9rem}
@@ -219,3 +219,16 @@ a:focus-visible, button:focus-visible, .btn:focus-visible{outline:3px solid #ffe
 .dino-rain{position:fixed; top:-40px; font-size:28px; z-index:998; pointer-events:none; animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
 @media (prefers-reduced-motion:reduce){ .glitter-name{animation:none} .online-dot{animation:none} .top-game .tile,.quest-card,.polaroid{transition:none} }
+
+/* v3.1: layout switcher themes */
+html[data-theme="scene"]{--blue:#111111; --nav:#d63384; --orange:#ff2e88; --orange-d:#a4135c; --line:#d63384; --link:#a4135c; --panel2:#ffe3f1}
+html[data-theme="xp"]{--blue:#245edb; --nav:#3c81f0; --orange:#5ea832; --orange-d:#3d7a1f; --line:#245edb; --link:#245edb; --panel2:#e8f3e0}
+.theme-bar{display:flex; gap:6px; align-items:center; font-size:.82rem; color:#e8dcff; margin:8px 0 0; flex-wrap:wrap}
+.theme-bar button{font-family:var(--body); font-weight:bold; font-size:.8rem; padding:5px 10px; cursor:pointer; border:1px solid #9a7fe0; background:#241245; color:#fff}
+.theme-bar button[aria-pressed="true"]{background:var(--orange); border-color:var(--orange-d)}
+.neighbours{display:flex; flex-wrap:wrap; gap:4px}
+.facade{position:relative; text-align:center}
+.facade .big-play{font-size:1.15rem; padding:14px 26px}
+.bulletin{border-bottom:1px dotted var(--line); padding:8px 2px}
+.bulletin:last-child{border-bottom:none}
+.bulletin .bdate{font-family:var(--hand); font-size:1.1rem; color:#b34700}

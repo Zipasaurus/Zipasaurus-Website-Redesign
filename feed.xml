@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>Zipasaurus — Bulletins</title>
+<link>https://zipasaurus.github.io/Zipasaurus-Website-Redesign/</link>
+<description>Games, mixes and site news from Zipasaurus, UK game developer.</description>
+<language>en-gb</language>
+<item>
+<title>Site rebuilt, MySpace-style</title>
+<link>https://zipasaurus.github.io/Zipasaurus-Website-Redesign/</link>
+<description>New profile layout, live Bluesky comment wall, layout switcher, bulletins and a poke button. The old terminal site served me well; this one has more glitter.</description>
+<pubDate>Thu, 11 Dec 2026 07:00:00 GMT</pubDate>
+<guid>zipasaurus-bulletin-2026-12-11-site</guid>
+</item>
+<item>
+<title>Shipped Nagukab</title>
+<link>https://zipasaurus.itch.io/nagukab</link>
+<description>My "Less Is More" jam game — a short 3D adventure with every asset and animation made by me. Free to play in your browser.</description>
+<pubDate>Wed, 10 Dec 2026 12:00:00 GMT</pubDate>
+<guid>zipasaurus-bulletin-nagukab</guid>
+</item>
+<item>
+<title>New mix: Happy Hardcore Mix</title>
+<link>https://soundcloud.com/zipasaurus</link>
+<description>42 minutes of happy hardcore rave energy, mixed by Zipasaurus.</description>
+<pubDate>Tue, 09 Dec 2026 12:00:00 GMT</pubDate>
+<guid>zipasaurus-bulletin-mix</guid>
+</item>
+</channel>
+</rss>
