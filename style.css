@@ -182,3 +182,40 @@ section>h2, .container>h2, .container>h3{color:#ffffff}
 /* v2.3 polish */
 .top-game .tile{display:block}
 .top-games{margin-top:10px}
+
+/* v3: modernise a tad, stand out a lot */
+.top-bar{position:sticky; top:0; z-index:50}
+::selection{background:#ff6600; color:#fff}
+::-webkit-scrollbar{width:12px} ::-webkit-scrollbar-track{background:#1b0f33} ::-webkit-scrollbar-thumb{background:#ff6600; border:2px solid #1b0f33}
+a:focus-visible, button:focus-visible, .btn:focus-visible{outline:3px solid #ffe94d; outline-offset:2px}
+.marquee:hover .track{animation-play-state:paused}
+.glitter-name{background:linear-gradient(100deg,#fff 20%,#ffe94d 35%,#ff6ec7 50%,#7fd4ff 65%,#fff 80%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:glitter 3.5s linear infinite}
+@keyframes glitter{to{background-position:-200% 0}}
+.online-dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:#2e7d32; margin-right:5px; animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.top-game .tile{transition:transform .15s ease}
+.top-game:hover .tile{transform:translateY(-4px) rotate(-1deg)}
+.quest-card{transition:transform .15s ease}
+.quest-card:hover{transform:translateY(-3px)}
+.polaroid{transition:transform .2s ease}
+.polaroid:hover{transform:rotate(0deg) scale(1.03)}
+.sticker:hover{animation:wiggle .4s ease-in-out}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.mini-polaroids{display:flex; gap:10px; justify-content:center; margin:0 0 14px}
+.mini-pol{background:#fff; padding:6px 6px 4px; font-size:1.9rem; text-align:center; width:76px}
+.mini-pol small{display:block; font-family:var(--hand); font-size:.95rem; color:#222}
+.mini-pol:nth-child(1){transform:rotate(-4deg)} .mini-pol:nth-child(2){transform:rotate(2deg)} .mini-pol:nth-child(3){transform:rotate(-1deg)}
+.comment-wall .comment{display:flex; gap:10px; border-bottom:1px dotted var(--line); padding:10px 2px}
+.comment-wall .comment:last-child{border-bottom:none}
+.comment-wall .avatar{width:44px; height:44px; border:1px solid var(--line); flex:none; background:#dce9f7}
+.comment-wall .cmeta{font-size:.8rem; color:#555}
+.comment-wall .ctext{margin:2px 0; white-space:pre-wrap; overflow-wrap:anywhere}
+.comment-wall .cimg{max-width:100%; border:1px solid var(--line); margin-top:6px}
+.comment-wall .cstats{font-size:.8rem; color:#555}
+.poke-zone{text-align:center}
+.poke-count{font-family:var(--hand); font-size:1.25rem; color:#b34700}
+.currently li{margin:.3em 0}
+#sparkle-canvas{position:fixed; inset:0; pointer-events:none; z-index:999}
+.dino-rain{position:fixed; top:-40px; font-size:28px; z-index:998; pointer-events:none; animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(300deg)}}
+@media (prefers-reduced-motion:reduce){ .glitter-name{animation:none} .online-dot{animation:none} .top-game .tile,.quest-card,.polaroid{transition:none} }

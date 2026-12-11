@@ -16,7 +16,7 @@
 </div>
 <div class="marquee" aria-hidden="true"><span class="track">★ WELCOME TO MY PAGE ★ NEW GAME: NAGUKAB — PLAY IT FREE ON ITCH.IO ★ NOW DJING: HAPPY HARDCORE MIX ★ SIGN MY GUESTBOOK (DM ME) ★ BEST VIEWED WITH THE SOUND ON ★</span></div>
 
-<h1 class="profile-name">Zipasaurus</h1>
+<h1 class="profile-name"><span class="glitter-name">Zipasaurus</span></h1>
 <p class="tagline">"i make games. rawr." 🦖</p>
 
 <div class="profile-grid">
@@ -25,9 +25,16 @@
       <div class="photo">🦖</div>
       <div class="caption">me irl (artist's impression)</div>
     </div>
+    <div class="mini-polaroids" aria-hidden="true">
+      <div class="mini-pol">🎮<small>games</small></div>
+      <div class="mini-pol">🎧<small>mixes</small></div>
+      <div class="mini-pol">🚗<small>rovers</small></div>
+    </div>
     <div class="panel mood-box">
       <div class="row"><span>Mood:</span><b>building 🛠️</b></div>
-      <div class="row"><span>Status:</span><span class="online">● ONLINE-ish</span></div>
+      <div class="row"><span>Status:</span><span class="online"><span class="online-dot"></span>ONLINE-ish</span></div>
+      <div class="row"><span>Zip's time:</span><b id="zip-clock">--:--</b></div>
+      <div class="row"><span>Latest post:</span><b id="latest-status">loading…</b></div>
       <div class="row"><span>Last updated:</span><b>11 Dec 2026</b></div>
       <div class="row"><span>Location:</span><b>United Kingdom</b></div>
       <div class="row"><span>Your visits:</span><span class="counter" id="hit-counter" title="counted honestly on your browser"></span></div>
@@ -40,6 +47,19 @@
       <a href="Projects.html">🎮 View My Games</a>
       <a href="dj.html">🎧 View My Mixes</a>
       <a href="assets.html">🧊 View My 3D Stuff</a>
+      <a href="#" id="fav-btn">⭐ Add to Favourites</a>
+      <a href="#" id="poke-btn">👉 Poke Zip</a>
+    </div>
+    <div class="panel poke-zone" style="margin-top:16px">
+      <div class="ms-head">Currently</div>
+      <ul class="currently" style="text-align:left; margin:0; padding-left:18px">
+        <li>🛠️ Building: the next jam game</li>
+        <li>🎧 Listening: happy hardcore, obviously</li>
+        <li>🎮 Playing: <a href="https://steamcommunity.com/id/zipasaurus">whatever Steam says</a></li>
+        <li>📚 Learning: music production</li>
+      </ul>
+      <p class="poke-count" id="poke-count">nobody has poked Zip yet. be the first!!</p>
+      <p><button class="btn btn-green" id="random-game">🎲 Surprise me — random game</button></p>
     </div>
     <div class="panel interests-panel" style="margin-top:16px">
       <div class="ms-head">Zipasaurus's Interests</div>
@@ -107,6 +127,12 @@
       <div class="bfoot">Posted by Zipasaurus · Mood: productive · Music: happy hardcore</div>
     </div>
 
+    <div class="panel comment-wall-panel">
+      <div class="ms-head">Zipasaurus's Comments <span class="new-badge blink">LIVE</span></div>
+      <p class="muted">Straight from my Bluesky — this wall updates itself, like a comments section that actually works. <a href="https://zipasaurus.bsky.social">Follow along →</a></p>
+      <div class="comment-wall" id="bsky-wall"><p class="muted">Loading latest posts…</p></div>
+    </div>
+
     <div class="panel2 guestbook-panel">
       <p class="scribble">sign my guestbook!! (it lives in my DMs now — <a href="https://zipasaurus.bsky.social">Bluesky</a> or <a href="https://www.instagram.com/zipasaurus/">Instagram</a>)</p>
       <p class="muted">Follow on itch.io — new builds and jam entries land there first. No spam, just games.</p>
@@ -116,12 +142,123 @@
 
 <script>
 (function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // honest visit counter
   try{
     var n = parseInt(localStorage.getItem('zip-visits-v2') || '0', 10) + 1;
     localStorage.setItem('zip-visits-v2', String(n));
     var s = String(n).padStart(6, '0');
     document.getElementById('hit-counter').innerHTML = s.split('').map(function(d){ return '<span class="digit">'+d+'</span>'; }).join('');
   }catch(e){}
+  // Zip's clock (Europe/London)
+  function tick(){
+    try{
+      var now = new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+      var el = document.getElementById('zip-clock'); if(el) el.textContent = now + ' UK';
+    }catch(e){}
+  }
+  tick(); setInterval(tick, 30000);
+  // poke
+  var pokeBtn = document.getElementById('poke-btn'), pokeCount = document.getElementById('poke-count');
+  function renderPokes(){
+    var p = 0; try{ p = parseInt(localStorage.getItem('zip-pokes')||'0',10); }catch(e){}
+    if(pokeCount) pokeCount.textContent = p === 0 ? 'nobody has poked Zip yet. be the first!!' : ('you have poked Zip ' + p + (p===1?' time':' times') + '. he poked back. 👉🦖');
+  }
+  renderPokes();
+  if(pokeBtn) pokeBtn.addEventListener('click', function(ev){
+    ev.preventDefault();
+    try{ var p = parseInt(localStorage.getItem('zip-pokes')||'0',10)+1; localStorage.setItem('zip-pokes', String(p)); }catch(e){}
+    renderPokes();
+  });
+  // favourite star
+  var favBtn = document.getElementById('fav-btn');
+  function renderFav(){
+    var f = false; try{ f = localStorage.getItem('zip-fav')==='1'; }catch(e){}
+    if(favBtn) favBtn.textContent = f ? '🌟 Favourited!! (click to undo)' : '⭐ Add to Favourites';
+  }
+  renderFav();
+  if(favBtn) favBtn.addEventListener('click', function(ev){
+    ev.preventDefault();
+    try{ var f = localStorage.getItem('zip-fav')==='1'; localStorage.setItem('zip-fav', f?'0':'1'); }catch(e){}
+    renderFav();
+  });
+  // random game
+  var games = ['nagukab','dungeons-with-a-pinch-of-magic','will-of-the-wizard','pleasant-present','snorlax-cookie-clicker'];
+  var rg = document.getElementById('random-game');
+  if(rg) rg.addEventListener('click', function(){
+    var g = games[Math.floor(Math.random()*games.length)];
+    window.location.href = 'https://zipasaurus.itch.io/' + g;
+  });
+  // sparkle cursor trail
+  if(!reduced && window.matchMedia('(pointer:fine)').matches){
+    var cv = document.createElement('canvas'); cv.id='sparkle-canvas'; document.body.appendChild(cv);
+    var ctx = cv.getContext('2d'); var parts = [];
+    function size(){ cv.width = innerWidth; cv.height = innerHeight; } size(); addEventListener('resize', size);
+    var last = 0;
+    addEventListener('mousemove', function(e){
+      var now = performance.now(); if(now-last < 40) return; last = now;
+      parts.push({x:e.clientX, y:e.clientY, life:1, vx:(Math.random()-.5)*.6, vy:Math.random()*.8+.2, r:Math.random()*2+1});
+      if(parts.length>60) parts.shift();
+    });
+    (function loop(){
+      ctx.clearRect(0,0,cv.width,cv.height);
+      parts = parts.filter(function(p){ return p.life>0; });
+      parts.forEach(function(p){
+        p.life -= .03; p.x += p.vx; p.y += p.vy;
+        ctx.globalAlpha = Math.max(p.life,0); ctx.fillStyle = '#ffe94d';
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    })();
+  }
+  // konami code -> dino rain
+  var seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], pos = 0;
+  addEventListener('keydown', function(e){
+    pos = (e.key === seq[pos]) ? pos+1 : (e.key === seq[0] ? 1 : 0);
+    if(pos === seq.length){
+      pos = 0;
+      if(reduced) return;
+      for(var i=0;i<24;i++){
+        var d = document.createElement('div'); d.className='dino-rain'; d.textContent='🦖';
+        d.style.left = Math.random()*100+'vw'; d.style.animationDuration = (2+Math.random()*2.5)+'s'; d.style.animationDelay = (Math.random()*.8)+'s';
+        document.body.appendChild(d);
+        (function(el){ setTimeout(function(){ el.remove(); }, 6000); })(d);
+      }
+    }
+  });
+  // Bluesky comment wall (public API, no key)
+  function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function ago(iso){
+    var s = (Date.now() - new Date(iso).getTime())/1000;
+    if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+'m ago'; if(s<86400) return Math.floor(s/3600)+'h ago';
+    return Math.floor(s/86400)+'d ago';
+  }
+  var wall = document.getElementById('bsky-wall');
+  fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=zipasaurus.bsky.social&limit=5&filter=posts_no_replies')
+    .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
+    .then(function(data){
+      var items = (data.feed||[]).map(function(f){ return f.post; }).filter(Boolean);
+      if(!items.length) throw new Error('empty');
+      var first = items[0];
+      var st = document.getElementById('latest-status');
+      if(st && first.record && first.record.text) st.textContent = first.record.text.slice(0,60) + (first.record.text.length>60?'…':'');
+      wall.innerHTML = items.map(function(p){
+        var rkey = (p.uri||'').split('/').pop();
+        var url = 'https://bsky.app/profile/' + p.author.handle + '/post/' + rkey;
+        var img = '';
+        if(p.embed && p.embed.images && p.embed.images[0]) img = '<img class="cimg" src="'+esc(p.embed.images[0].thumb)+'" alt="'+esc(p.embed.images[0].alt||'post image')+'" loading="lazy">';
+        return '<div class="comment">'
+          + '<img class="avatar" src="'+esc(p.author.avatar||'')+'" alt="" loading="lazy" onerror="this.remove()">'
+          + '<div><div class="cmeta"><b>'+esc(p.author.displayName||p.author.handle)+'</b> @'+esc(p.author.handle)+' · '+ago(p.record.createdAt)+'</div>'
+          + '<p class="ctext">'+esc(p.record.text)+'</p>' + img
+          + '<div class="cstats">💬 '+(p.replyCount||0)+' · 🔁 '+(p.repostCount||0)+' · ❤️ '+(p.likeCount||0)+' · <a href="'+url+'">view on Bluesky</a></div></div></div>';
+      }).join('');
+    })
+    .catch(function(){
+      wall.innerHTML = '<p class="muted">Couldn\'t load the latest posts just now — <a href="https://zipasaurus.bsky.social">see them on Bluesky</a>.</p>';
+      var st = document.getElementById('latest-status'); if(st) st.textContent = 'see Bluesky →';
+    });
 })();
 </script>
 
