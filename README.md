@@ -1,9 +1,9 @@
-# Zipasaurus Website — Redesign (fork)
+# Zipasaurus-Website-Redesign
 
-Redesign fork of [Zipasaurus-Website](https://github.com/Zipasaurus/Zipasaurus-Website), built 2026-12-11.
+Redesign fork of [zipasaurus.me](https://www.zipasaurus.me/) — the live site is untouched until Shaun approves a merge.
 
-**Theme:** Arcade Dev Terminal — a game-dev HUD with a dark command deck, neon accents and quest cards.
-**Structure:** five main pages (Home, Projects, About, DJ Zone, Contact); Gallery, Watchlist, GDD, Setup, 3D Assets and Planner live in "The lab".
-**3D viewer:** `assets.html` renders the model's real topology edges over the solid mesh (Overlay / Solid / Topology / Triangles modes) with live vertex, triangle and edge counts.
+**Current version: v5 “famous-portfolio replication” (11 Dec 2026).** Built from research into the most famous portfolio websites (Bruno Simon, Brittany Chiang, Rauno Freiberg, Paco Coursey, Lucas Pope, Dean Tate and others): a calm one-pager with a poster-size identity sentence, featured game, curated game cards with real metadata (engine, team, jam, ratings), a dated archive index, click-to-load music, a Now section, and exactly one interactive proof — the 3D topology viewer on `models.html`. Warm paper, one accent, Fraunces display type, hand-written HTML/CSS/JS, no framework, no tracking.
 
-The live site at zipasaurus.me still serves the original repository until this redesign is merged back.
+Version history: v1 Arcade Dev Terminal (retired — “looks AI generated”) · v2/v2.1 MySpace handmade · v3/v3.1 modernised MySpace (retired — “feels so crowded”) · v4 calm MySpace (built, superseded before upload) · v5 famous-portfolio replication.
+
+Preview: https://zipasaurus.github.io/Zipasaurus-Website-Redesign/

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestTree topology viewer — Zipasaurus</title>
+<meta name="description" content="Interactive 3D viewer: spin the TestTree model and see its real topology overlaid on the mesh. 246,350 triangles.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="container header-in">
+    <a class="wordmark" href="index.html"><span class="dino" aria-hidden="true">🦖</span> ZIPASAURUS</a>
+    <nav aria-label="Main">
+      <a href="index.html#games">Games</a>
+      <a href="index.html#music">Music</a>
+      <a href="models.html">Models</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta-itch" href="https://zipasaurus.itch.io/">Play on itch.io</a>
+    </nav>
+  </div>
+</header><main id="main">
+<div class="container">
+  <div class="case-hero">
+    <p><a class="back-link" href="index.html#models">← Back to models</a></p>
+    <p class="meta">WebGL · Three.js · click to load</p>
+    <h1>TestTree — topology viewer</h1>
+    <p class="lede measure" style="font-size:1.2rem;color:var(--ink-soft)">Drag to orbit, scroll to zoom. <b>Overlay</b> draws the model’s actual topology edges on top of the solid surface; <b>Topology</b> shows the edge flow on its own; <b>Triangles</b> shows every triangle in the mesh.</p>
+  </div>
+  <div class="viewer-controls" role="group" aria-label="Viewer modes">
+    <button class="mode-btn active" data-mode="overlay">Overlay</button>
+    <button class="mode-btn" data-mode="solid">Solid</button>
+    <button class="mode-btn" data-mode="topology">Topology</button>
+    <button class="mode-btn" data-mode="triangles">Triangles</button>
+    <button class="mode-btn" id="reset-view">Reset view</button>
+  </div>
+  <div class="viewer-wrap">
+    <div id="viewer-load" style="padding:32px 18px;text-align:center">
+      <p>The model file is 12.7 MB, so the viewer loads only when you ask.</p>
+      <button class="load-btn" id="load-viewer">▶ Load 3D viewer</button>
+    </div>
+    <canvas id="topo-canvas" aria-label="Interactive 3D model viewer" hidden></canvas>
+  </div>
+  <div class="viewer-status" id="viewer-status">Viewer not loaded yet — press “Load 3D viewer”.</div>
+  <div class="stats" id="model-stats" hidden style="display:flex;gap:22px;flex-wrap:wrap;font-size:.95rem;margin-top:10px">
+    <span>Vertices <b id="stat-verts">—</b></span>
+    <span>Triangles <b id="stat-tris">—</b></span>
+    <span>Topology edges <b id="stat-edges">—</b></span>
+    <span>Meshes <b id="stat-meshes">—</b></span>
+  </div>
+  <div class="measure" style="margin-top:34px">
+    <h2 class="sec-title" style="font-size:1.6rem">About this model</h2>
+    <p>TestTree is a Blender tree model — and a chunky one: the file actually contains 246,350 triangles, whatever the old version of this page claimed. The edges you see are generated from the model’s real geometry (<span style="font-family:var(--mono);font-size:.9em">EdgesGeometry</span> at a 15° feature angle) and drawn on the solid surface with a depth offset, so Overlay shows the true edge flow in place.</p>
+    <p>A lighter web version is on the to-do list. More models when I finish them — <a href="index.html#games">back to the games</a>.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <p class="colophon">© 2026 Shaun “Zipasaurus” · UK<br>
+      Hand-written HTML, CSS and JavaScript. No framework, no tracking.<br>
+      Set in Fraunces and system type · <a href="feed.xml">RSS</a> · <a href="Gallery.html">car gallery</a> · <a href="watchlist.html">watchlist</a></p>
+      <p class="colophon">visitor <span class="counter" id="hit-counter">000000</span></p>
+    </div>
+  </div>
+</footer><script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll (one behaviour, gated)
+  var els = document.querySelectorAll('.reveal');
+  if(reduced || !('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); }
+  else{
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  // honest counter
+  try{
+    var n = parseInt(localStorage.getItem('zip-visits-v5')||'0',10)+1;
+    localStorage.setItem('zip-visits-v5', String(n));
+    var c = document.getElementById('hit-counter'); if(c) c.textContent = String(n).padStart(6,'0');
+  }catch(e){}
+  // click-to-load mix embed
+  var lb = document.getElementById('load-mix');
+  if(lb){ lb.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.className='embed-frame'; f.title='Happy Hardcore Mix on SoundCloud'; f.loading='lazy';
+    f.src='https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2046907200&color=177245&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false';
+    lb.parentNode.replaceWith(f);
+  });}
+  // latest Bluesky post
+  var lp = document.getElementById('latest-post');
+  if(lp){
+    fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=zipasaurus.bsky.social&limit=1&filter=posts_no_replies')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var item = d && d.feed && d.feed[0]; if(!item) return;
+        var post = item.post, text = (post.record && post.record.text) || ''; if(!text) return;
+        var rkey = post.uri.split('/').pop();
+        lp.textContent = 'Latest on Bluesky: \u201C' + text.slice(0,120) + (text.length>120?'\u2026':'') + '\u201D ';
+        var a = document.createElement('a'); a.href='https://bsky.app/profile/zipasaurus.bsky.social/post/'+rkey; a.textContent='read \u2192';
+        lp.appendChild(a);
+      }).catch(function(){});
+  }
+  // poke
+  var pb = document.getElementById('poke-btn');
+  if(pb){
+    var pokes = 0; try{ pokes = parseInt(localStorage.getItem('zip-pokes')||'0',10); }catch(e){}
+    var pc = document.getElementById('poke-count');
+    function show(){ pc.textContent = pokes ? ('poked ' + pokes + (pokes===1?' time':' times') + '. he poked back.') : ''; }
+    show();
+    pb.addEventListener('click', function(){ pokes++; try{ localStorage.setItem('zip-pokes', String(pokes)); }catch(e){} show(); });
+  }
+  // Konami dino rain (hidden treat)
+  var seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], pos=0;
+  document.addEventListener('keydown', function(e){
+    pos = (e.key===seq[pos]) ? pos+1 : (e.key===seq[0] ? 1 : 0);
+    if(pos===seq.length){ pos=0; rain(); }
+  });
+  function rain(){
+    if(reduced) return;
+    for(var i=0;i<24;i++){
+      var s=document.createElement('span'); s.textContent='🦖';
+      s.style.cssText='position:fixed;top:-40px;font-size:'+(18+Math.random()*22)+'px;left:'+(Math.random()*100)+'vw;z-index:99;pointer-events:none;transition:transform 2.6s linear,opacity 2.6s';
+      document.body.appendChild(s);
+      requestAnimationFrame(function(el){ return function(){ el.style.transform='translateY(110vh) rotate(360deg)'; el.style.opacity='0'; }; }(s));
+      setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2800);
+    }
+  }
+})();
+</script>
+<script type="module">
+const canvas = document.getElementById('topo-canvas');
+const statusEl = document.getElementById('viewer-status');
+const statsEl = document.getElementById('model-stats');
+const loadBtn = document.getElementById('load-viewer');
+let started = false;
+
+loadBtn.addEventListener('click', async () => {
+  if (started) return;
+  started = true;
+  loadBtn.disabled = true;
+  loadBtn.textContent = 'Loading viewer…';
+  statusEl.textContent = 'Loading 3D libraries…';
+  try {
+    const THREE = await import('three');
+    const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+    document.getElementById('viewer-load').hidden = true;
+    canvas.hidden = false;
+    initViewer(THREE, OrbitControls, GLTFLoader);
+  } catch (err) {
+    statusEl.innerHTML = '<span class="err">Could not load the 3D libraries.</span> Check your connection and reload.';
+    loadBtn.disabled = false;
+    loadBtn.textContent = 'Load 3D viewer';
+    started = false;
+    console.error(err);
+  }
+});
+
+function initViewer(THREE, OrbitControls, GLTFLoader) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0a0f16);
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6);
+  key.position.set(5, 10, 7);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x57d7ff, 0.7);
+  rim.position.set(-6, 4, -6);
+  scene.add(rim);
+  scene.add(new THREE.GridHelper(20, 20, 0x2fbf71, 0x233448));
+
+  const topoMat = new THREE.LineBasicMaterial({ color: 0x57d7ff, transparent: true, opacity: 0.95 });
+  const triMat = new THREE.LineBasicMaterial({ color: 0x7cfc9b, transparent: true, opacity: 0.5 });
+  let solidMeshes = [], topoLines = [], triLines = [];
+  let homePos = new THREE.Vector3(4, 3, 6), homeTarget = new THREE.Vector3(0, 1, 0);
+  let mode = 'overlay';
+
+  function applyMode(next) {
+    mode = next;
+    document.querySelectorAll('.mode-btn[data-mode]').forEach(b =>
+      b.classList.toggle('active', b.dataset.mode === mode));
+    solidMeshes.forEach(m => { const mats = Array.isArray(m.material) ? m.material : [m.material]; mats.forEach(mt => { if (mt) { mt.colorWrite = mode !== 'topology'; mt.depthWrite = mode !== 'topology'; } }); });
+    topoLines.forEach(l => { l.visible = (mode === 'overlay' || mode === 'topology'); });
+    triLines.forEach(l => { l.visible = (mode === 'triangles'); });
+  }
+  document.querySelectorAll('.mode-btn[data-mode]').forEach(b =>
+    b.addEventListener('click', () => applyMode(b.dataset.mode)));
+  document.getElementById('reset-view').addEventListener('click', () => {
+    camera.position.copy(homePos);
+    controls.target.copy(homeTarget);
+    controls.update();
+  });
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(canvas);
+  resize();
+
+  statusEl.textContent = 'Loading model…';
+  const loader = new GLTFLoader();
+  loader.load('models/Tree.glb',
+    (gltf) => {
+      const model = gltf.scene;
+      let verts = 0, tris = 0, edges = 0;
+      model.traverse((child) => {
+        if (!child.isMesh || !child.geometry) return;
+        const geo = child.geometry;
+        const pos = geo.attributes.position;
+        if (!pos) return;
+        verts += pos.count;
+        tris += geo.index ? geo.index.count / 3 : pos.count / 3;
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach(m => {
+          if (!m) return;
+          m.polygonOffset = true;
+          m.polygonOffsetFactor = 1;
+          m.polygonOffsetUnits = 1;
+        });
+        solidMeshes.push(child);
+        const topoGeo = new THREE.EdgesGeometry(geo, 15);
+        edges += topoGeo.attributes.position.count / 2;
+        const topo = new THREE.LineSegments(topoGeo, topoMat);
+        topo.renderOrder = 2;
+        topo.frustumCulled = false;
+        child.add(topo);
+        topoLines.push(topo);
+        const tri = new THREE.LineSegments(new THREE.WireframeGeometry(geo), triMat);
+        tri.renderOrder = 2;
+        tri.frustumCulled = false;
+        child.add(tri);
+        triLines.push(tri);
+      });
+      const box = new THREE.Box3().setFromObject(model);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      const radius = Math.max(size.x, size.y, size.z) / 2 || 1;
+      model.position.sub(center);
+      model.position.y += size.y / 2;
+      scene.add(model);
+      const dist = radius / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.35;
+      homeTarget.set(0, size.y / 2, 0);
+      homePos.set(dist * 0.7, size.y / 2 + dist * 0.35, dist * 0.85);
+      camera.position.copy(homePos);
+      controls.target.copy(homeTarget);
+      controls.update();
+      const fmt = n => Math.round(n).toLocaleString('en-GB');
+      document.getElementById('stat-verts').textContent = fmt(verts);
+      document.getElementById('stat-tris').textContent = fmt(tris);
+      document.getElementById('stat-edges').textContent = fmt(edges);
+      document.getElementById('stat-meshes').textContent = fmt(solidMeshes.length);
+      statsEl.hidden = false;
+      statusEl.textContent = 'Tree.glb loaded — drag to orbit. Overlay mode draws topology edges on the solid surface.';
+      applyMode('overlay');
+    },
+    (evt) => {
+      if (evt.total) statusEl.textContent = 'Loading model… ' + Math.round(evt.loaded / evt.total * 100) + '%';
+    },
+    (err) => {
+      statusEl.innerHTML = '<span class="err">Could not load models/Tree.glb.</span> Check the file exists in the models folder, then reload.';
+      console.error(err);
+    }
+  );
+
+  renderer.setAnimationLoop(() => {
+    controls.update();
+    renderer.render(scene, camera);
+  });
+}
+</script>
+</body>
+</html>

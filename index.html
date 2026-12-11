@@ -1,338 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zipasaurus 🦖 | Game Dev</title>
-<meta name="description" content="Zipasaurus — UK game developer. Play my games, hear my mixes, poke my 3D models.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaun “Zipasaurus” — small games, strange ones</title>
+<meta name="description" content="Solo UK game developer Shaun (Zipasaurus): five free Unity games on itch.io, happy-hardcore mixes, and a 3D topology viewer.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="alternate" type="application/rss+xml" title="Zipasaurus bulletins" href="feed.xml">
-<script>try{var t=localStorage.getItem("zip-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="container header-in">
+    <a class="wordmark" href="index.html"><span class="dino" aria-hidden="true">🦖</span> ZIPASAURUS</a>
+    <nav aria-label="Main">
+      <a href="index.html#games">Games</a>
+      <a href="index.html#music">Music</a>
+      <a href="models.html">Models</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="cta-itch" href="https://zipasaurus.itch.io/">Play on itch.io</a>
+    </nav>
+  </div>
+</header><main id="main">
 <div class="container">
-<div class="top-bar">
-  <div class="logo">ZIPASAURUS <span class="sub">~*~ rawr ~*~</span></div>
-  <nav class="nav-links"><a href="index.html" class="active">Home</a><a href="Projects.html">Games</a><a href="dj.html">Music</a><a href="assets.html">3D Stuff</a><a href="about.html">About</a><a href="Socials.html">Contact</a></nav>
-</div>
-<div class="marquee" aria-hidden="true"><span class="track">★ WELCOME TO MY PAGE ★ NEW GAME: NAGUKAB — PLAY IT FREE ON ITCH.IO ★ NOW DJING: HAPPY HARDCORE MIX ★ SIGN MY GUESTBOOK (DM ME) ★ BEST VIEWED WITH THE SOUND ON ★</span></div>
 
-<h1 class="profile-name"><span class="glitter-name">Zipasaurus</span></h1>
-<p class="tagline">"i make games. rawr." 🦖</p>
-<div class="theme-bar" role="group" aria-label="Layout and motion controls">
-<span>Layout:</span>
-<button type="button" data-theme-btn="classic" aria-pressed="true">Classic Blue</button>
-<button type="button" data-theme-btn="scene" aria-pressed="false">Scene Pink</button>
-<button type="button" data-theme-btn="xp" aria-pressed="false">XP Green</button>
-<button type="button" id="sparkle-toggle" aria-pressed="true">Sparkles: on</button>
-<button type="button" id="ticker-toggle" aria-pressed="false">Pause ticker</button>
-</div>
-
-<div class="profile-grid">
-  <div>
-    <div class="polaroid">
-      <div class="photo">🦖</div>
-      <div class="caption">me irl (artist's impression)</div>
-    </div>
-    <div class="mini-polaroids" aria-hidden="true">
-      <div class="mini-pol">🎮<small>games</small></div>
-      <div class="mini-pol">🎧<small>mixes</small></div>
-      <div class="mini-pol">🚗<small>rovers</small></div>
-    </div>
-    <div class="panel mood-box">
-      <div class="row"><span>Mood:</span><b>building 🛠️</b></div>
-      <div class="row"><span>Status:</span><span class="online"><span class="online-dot"></span>ONLINE-ish</span></div>
-      <div class="row"><span>Zip's time:</span><b id="zip-clock">--:--</b></div>
-      <div class="row"><span>Latest post:</span><b id="latest-status">loading…</b></div>
-      <div class="row"><span>Last updated:</span><b>11 Dec 2026</b></div>
-      <div class="row"><span>Location:</span><b>United Kingdom</b></div>
-      <div class="row"><span>Your visits:</span><span class="counter" id="hit-counter" title="counted honestly on your browser"></span></div>
-    </div>
-    <div class="contact-box">
-      <div class="ms-head">Contacting Zipasaurus</div>
-      <a href="https://zipasaurus.bsky.social">✉️ Send Message (Bluesky)</a>
-      <a href="https://zipasaurus.itch.io/">➕ Add to Friends (itch.io)</a>
-      <a href="https://www.instagram.com/zipasaurus/">💬 Instant Message (Instagram)</a>
-      <a href="Projects.html">🎮 View My Games</a>
-      <a href="dj.html">🎧 View My Mixes</a>
-      <a href="assets.html">🧊 View My 3D Stuff</a>
-      <a href="#" id="fav-btn">⭐ Add to Favourites</a>
-      <a href="#" id="poke-btn">👉 Poke Zip</a>
-    </div>
-    <div class="panel poke-zone" style="margin-top:16px">
-      <div class="ms-head">Currently</div>
-      <ul class="currently" style="text-align:left; margin:0; padding-left:18px">
-        <li>🛠️ Building: the next jam game</li>
-        <li>🎧 Listening: happy hardcore, obviously</li>
-        <li>🎮 Playing: <a href="https://steamcommunity.com/id/zipasaurus">whatever Steam says</a></li>
-        <li>📚 Learning: music production</li>
-      </ul>
-      <p class="poke-count" id="poke-count">nobody has poked Zip yet. be the first!!</p>
-      <p><button class="btn btn-green" id="random-game">🎲 Surprise me — random game</button></p>
-    </div>
-    <div class="panel interests-panel" style="margin-top:16px">
-      <div class="ms-head">Zipasaurus's Interests</div>
-      <table class="interests">
-        <tr><th>General</th><td>3D modelling, game jams, 2000s Rovers &amp; MGs, guitar, anime, VR</td></tr>
-        <tr><th>Music</th><td>OldSkool techno, DnB, house, happy hardcore — I DJ VRChat raves</td></tr>
-        <tr><th>Games</th><td>Making them, mostly. Five shipped so far, all free on itch.io</td></tr>
-        <tr><th>Heroes</th><td>Code Bullet, Dani Dev — small games, big energy</td></tr>
-      </table>
-    </div>
-    <div class="panel updates-panel">
-      <div class="ms-head">Site updates</div>
-      <ul class="updates">
-        <li><b>11 Dec 2026</b> — v3: live Bluesky wall, layout switcher, poke button, bulletins + RSS. <span class="new-badge blink">NEW</span></li>
-        <li><b>11 Dec 2026</b> — v2: rebuilt MySpace-style (v1 HUD looked too generated, retired).</li>
-        <li><b>Dec 2026</b> — Nagukab shipped; Happy Hardcore Mix uploaded.</li>
-        <li><b>2026</b> — five games live on itch.io. The lab keeps growing.</li>
-      </ul>
-      <p class="muted">Link to me (88×31, as is tradition):</p>
-      <a class="btn88" style="background:#003399" href="https://zipasaurus.github.io/Zipasaurus-Website-Redesign/">ZIPASAURUS</a>
-      <textarea class="linkcode" rows="3" readonly>&lt;a href="https://zipasaurus.github.io/Zipasaurus-Website-Redesign/"&gt;&lt;img src="https://zipasaurus.github.io/Zipasaurus-Website-Redesign/favicon.svg" width="88" height="31" alt="Zipasaurus — game dev"&gt;&lt;/a&gt;</textarea>
+  <div class="hero">
+    <p class="eyebrow">Shaun · Zipasaurus · UK</p>
+    <h1>I make small games, <em>strange</em> ones.</h1>
+    <p class="lede">Solo game developer in the UK. I build little Unity games — souls-likes, dungeon crawlers, rhythm games, one very serious cookie clicker — and DJ happy hardcore on the side.</p>
+    <p class="proof">5 games on itch.io · 3 game jams · 1 tree with 246,350 triangles</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://zipasaurus.itch.io/nagukab">▶ Play Nagukab free</a>
+      <a class="btn btn-ghost" href="#games">See all games</a>
     </div>
   </div>
 
-  <div>
-    <div class="panel about-panel">
-      <div class="ms-head">About me</div>
-      <p class="blurb">Hi, I'm <b>Zip</b> — a games developer from the UK. I specialise in 3D modelling (clothes and outfits for humanoids, and lately cars for Assetto Corsa), and I build small games in Unity.</p>
-      <p>I'm currently a games design student at university, working towards my own little studio called <b>Aphantasia</b>. I spent four years in a corporate job first — it wasn't for me, so now I make games instead. Plan: finish uni, do a masters abroad, keep shipping small sharp games the whole way.</p>
-      <p><span class="sticker">5 games shipped!</span> <span class="sticker pink">jam gremlin</span> <span class="sticker lime">also DJs</span></p>
-      <p><a class="btn" href="Projects.html">▶ Play my games</a> <a class="btn btn-blue" href="Socials.html">Say hi</a></p>
-    </div>
-
-    <div class="panel featured-panel">
-      <div class="ms-head">★ Featured game</div>
-      <div class="facade">
-        <div class="cover cover-nagukab" style="height:170px"><span class="tape"></span>🦖</div>
-        <h3>Nagukab</h3>
-        <p class="meta-line">3D adventure · Unity · free in your browser</p>
-        <p><a class="btn big-play" href="https://zipasaurus.itch.io/nagukab" target="_blank" rel="noopener">▶ Play Nagukab</a></p>
-        <p class="muted">Opens on itch.io — no download, no sign-up needed to play.</p>
+  <div class="featured reveal">
+    <div class="featured-grid">
+      <div>
+        <p class="sec-label">Featured game</p>
+        <h3>Nagukab<span class="tag">Latest</span></h3>
+        <p class="meta">Unity · Solo · Web</p>
+        <p>A small souls-like about doing more with less: you are a robot running on limited energy. Destroy the enemies in your way, harvest energy from crates, fix the doors, and spend every unit like it matters.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://zipasaurus.itch.io/nagukab">▶ Play free</a>
+          <a class="btn btn-ghost" href="games/nagukab.html">About this game</a>
+        </div>
+        <p class="contrib">All assets and animation by me. Code assisted by Qwen 3.7 (one-man band — had to save time somewhere). Sounds from Pixabay.</p>
       </div>
-    </div>
-
-    <div class="panel top-panel">
-      <div class="ms-head">Zipasaurus's Top 8</div>
-      <div class="top-games">
-        <div class="top-game"><a href="https://zipasaurus.itch.io/nagukab"><span class="tile cover-nagukab">🦖</span><span class="gname">Nagukab</span></a><span class="gsub">3D adventure ★ featured</span></div>
-        <div class="top-game"><a href="https://zipasaurus.itch.io/dungeons-with-a-pinch-of-magic"><span class="tile cover-dungeon">👻</span><span class="gname">Dungeons with a Pinch of Magic</span></a><span class="gsub">horror, made in ~40h</span></div>
-        <div class="top-game"><a href="https://zipasaurus.itch.io/will-of-the-wizard"><span class="tile cover-wizard">🧙</span><span class="gname">Will of the Wizard</span></a><span class="gsub">jam platformer</span></div>
-        <div class="top-game"><a href="https://zipasaurus.itch.io/pleasant-present"><span class="tile cover-present">🎁</span><span class="gname">Pleasant Present</span></a><span class="gsub">rhythm, team of 4</span></div>
-        <div class="top-game"><a href="https://zipasaurus.itch.io/snorlax-cookie-clicker"><span class="tile cover-snorlax">🍪</span><span class="gname">Snorlax Cookie Clicker</span></a><span class="gsub">browser clicker</span></div>
-        <div class="top-game"><a href="dj.html"><span class="tile" style="background:#ff6600">🎧</span><span class="gname">Happy Hardcore Mix</span></a><span class="gsub">42:41 of rave</span></div>
-        <div class="top-game"><a href="assets.html"><span class="tile" style="background:#1d7a8c">🌲</span><span class="gname">TestTree 3D</span></a><span class="gsub">spin it, see its topology</span></div>
-        <div class="top-game"><span class="tile" style="background:#888">❓</span><span class="gname">Next jam game</span><span class="gsub">TBA — in the oven</span></div>
-      </div>
-      <p class="scribble">five games + a mix + a tree + one mystery slot. all free → <a href="Projects.html">the full list</a></p>
-    </div>
-
-    <div class="panel song-panel">
-      <div class="ms-head">♪ Profile song</div>
-      <p class="muted">Every good profile needs a song. This one's mine — press play, no autoplay jumpscares, promise.</p>
-      <div class="music-player">
-        <iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay" title="Happy Hardcore Mix on SoundCloud"
-          src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2046907200&color=ff6600&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"></iframe>
-      </div>
-      <p><a href="dj.html">More mixes in the DJ Zone →</a></p>
-    </div>
-
-    <div class="blog-post">
-      <div class="bhead"><span class="bt">Bulletins</span><span class="bd">[<a href="feed.xml" style="color:#ffe94d">RSS</a>]</span></div>
-      <div class="bbody">
-        <div class="bulletin"><span class="bdate">11 Dec 2026</span> — <b>Site rebuilt, MySpace-style.</b> New profile, live Bluesky wall, layout switcher. The old terminal site served me well; this one has more glitter.</div>
-        <div class="bulletin"><span class="bdate">Dec 2026</span> — <b>Shipped Nagukab</b> — my "Less Is More" jam game. Every asset and animation by me. <a href="Projects.html">Play it</a></div>
-        <div class="bulletin"><span class="bdate">2026</span> — <b>40 hours, one haunted dungeon</b> — Dungeons with a Pinch of Magic, built for The Soapbox Jam.</div>
-        <div class="bulletin"><span class="bdate">2026</span> — <b>New mix up</b> — Happy Hardcore Mix, 42 minutes of rave energy. <a href="dj.html">Listen</a></div>
-      </div>
-      <div class="bfoot">Posted by Zipasaurus · Mood: productive · Music: happy hardcore</div>
-    </div>
-
-    <div class="panel comment-wall-panel">
-      <div class="ms-head">Zipasaurus's Comments <span class="new-badge blink">LIVE</span></div>
-      <p class="muted">Straight from my Bluesky — this wall updates itself, like a comments section that actually works. <a href="https://zipasaurus.bsky.social">Follow along →</a></p>
-      <div class="comment-wall" id="bsky-wall"><p class="muted">Loading latest posts…</p></div>
-    </div>
-
-    <div class="panel2 guestbook-panel">
-      <p class="scribble">sign my guestbook!! (it lives in my DMs now — <a href="https://zipasaurus.bsky.social">Bluesky</a> or <a href="https://www.instagram.com/zipasaurus/">Instagram</a>)</p>
-      <p class="muted">Follow on itch.io — new builds and jam entries land there first. No spam, just games.</p>
+      <div class="cover"><span class="fallback" aria-hidden="true">🤖</span></div>
     </div>
   </div>
-</div>
 
-<script>
+  <section id="games" aria-labelledby="games-h">
+    <p class="sec-label">Selected work</p>
+    <h2 class="sec-title" id="games-h">Games</h2>
+    <p class="sec-intro">Everything here is free and runs in your browser. Most were built for game jams; all of them taught me something.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="cover"><span class="fallback" aria-hidden="true">🍪</span></div>
+        <div class="card-body">
+          <p class="meta">Unity · Solo · Web</p>
+          <h3><a href="games/snorlax-cookie-clicker.html">Snorlax Cookie Clicker</a></h3>
+          <p class="hook">Feed the Snorlax. Click the cookie. Repeat. A tiny clicker about a very sleepy Pokémon and an unreasonable number of cookies.</p>
+          <p class="contrib">Built solo in Unity; code AI-assisted (disclosed on itch.io).</p>
+          <div class="card-links"><a href="https://zipasaurus.itch.io/snorlax-cookie-clicker">Play free →</a><a href="games/snorlax-cookie-clicker.html">About this game</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="cover"><img src="https://img.itch.zone/aW1nLzI0NjAxODI3LnBuZw==/347x500/gr%2FgCP.png" alt="Will of the Wizard cover art" loading="lazy" onerror="this.parentNode.innerHTML='<span class=fallback>🧙</span>'"></div>
+        <div class="card-body">
+          <p class="meta">2025 · Unity · Solo · Web</p>
+          <h3><a href="games/will-of-the-wizard.html">Will of the Wizard</a></h3>
+          <p class="hook">You are a wizard in training, and the dungeon is not going to complete itself. A platformer made for my college’s second 2025 game jam.</p>
+          <p class="contrib">Solo jam entry — New College 2025, game jam #2 (“A new Path”). No generative AI used.</p>
+          <div class="card-links"><a href="https://zipasaurus.itch.io/will-of-the-wizard">Play free →</a><a href="games/will-of-the-wizard.html">About this game</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="cover"><img src="https://img.itch.zone/aW1nLzIyNjc0MTg2LnBuZw==/347x500/tvRmz5.png" alt="Dungeons with a Pinch of Magic cover art" loading="lazy" onerror="this.parentNode.innerHTML='<span class=fallback>👻</span>'"></div>
+        <div class="card-body">
+          <p class="meta">Unity · Web</p>
+          <h3><a href="games/dungeons-with-a-pinch-of-magic.html">Dungeons with a Pinch of Magic</a></h3>
+          <p class="hook">Kill the ghosts. You can’t die — I ran out of time. A first-person horror shooter built in about 40 hours across a working weekend. Full-screen before playing, thanks.</p>
+          <p class="contrib">Walls, floors and crates by Shade; everything else by me. Sounds from Pixabay. Built in ~40 hours for The Soapbox Jam #1.</p>
+          <div class="card-links"><a href="https://zipasaurus.itch.io/dungeons-with-a-pinch-of-magic">Play free →</a><a href="games/dungeons-with-a-pinch-of-magic.html">About this game</a></div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="cover"><img src="https://img.itch.zone/aW1nLzIxODU3ODc0LnBuZw==/347x500/uGmQc2.png" alt="Pleasant Present cover art" loading="lazy" onerror="this.parentNode.innerHTML='<span class=fallback>🎁</span>'"></div>
+        <div class="card-body">
+          <p class="meta">2025 · Unity · Team of 4 · Web</p>
+          <h3><a href="games/pleasant-present.html">Pleasant Present</a></h3>
+          <p class="hook">A rhythm game about solace and joy, made with Shay, James and Jack for the NCS Game Jam 2025. The stage visuals did not survive MP4 compression, so the audio runs delightfully un-synced.</p>
+          <p class="contrib">Team project with Shay, James and Jack. No generative AI used.</p>
+          <div class="card-links"><a href="https://zipasaurus.itch.io/pleasant-present">Play free →</a><a href="games/pleasant-present.html">About this game</a></div>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+
+  <section aria-labelledby="archive-h">
+    <p class="sec-label">Everything, dated</p>
+    <h2 class="sec-title" id="archive-h">The full list</h2>
+    <div class="index">
+      <a class="index-row" href="games/nagukab.html"><span class="t">Nagukab</span><span class="d">Souls-like</span><span class="dots"></span><span class="y">Latest</span></a>
+      <a class="index-row" href="games/snorlax-cookie-clicker.html"><span class="t">Snorlax Cookie Clicker</span><span class="d">Clicker</span><span class="dots"></span><span class="y">—</span></a>
+      <a class="index-row" href="games/will-of-the-wizard.html"><span class="t">Will of the Wizard</span><span class="d">Platformer</span><span class="dots"></span><span class="y">2025</span></a>
+      <a class="index-row" href="games/dungeons-with-a-pinch-of-magic.html"><span class="t">Dungeons with a Pinch of Magic</span><span class="d">FPS · Horror</span><span class="dots"></span><span class="y">—</span></a>
+      <a class="index-row" href="games/pleasant-present.html"><span class="t">Pleasant Present</span><span class="d">Rhythm</span><span class="dots"></span><span class="y">2025</span></a>
+      <a class="index-row" href="models.html"><span class="t">TestTree — 3D topology viewer</span><span class="d">WebGL</span><span class="dots"></span><span class="y">246,350 tris</span></a>
+      <a class="index-row" href="#music"><span class="t">Happy Hardcore Mix</span><span class="d">DJ mix</span><span class="dots"></span><span class="y">42:41</span></a>
+      
+    </div>
+  </section>
+
+  <section id="music" aria-labelledby="music-h">
+    <p class="sec-label">On the side</p>
+    <h2 class="sec-title" id="music-h">Music</h2>
+    <p class="sec-intro">Happy hardcore, old-skool techno, DnB and house. I DJ in VRChat raves and I’m learning production.</p>
+    <div class="mix-row"><span class="t">Happy Hardcore Mix</span><span class="dots"></span><span class="y">42:41 · SoundCloud</span></div>
+    <div class="embed-facade">
+      <p>The player loads only when you press play — no autoplay, ever.</p>
+      <button class="btn btn-primary" id="load-mix" type="button">▶ Load the mix</button>
+    </div>
+    <p style="margin-top:18px">More on <a href="https://soundcloud.com/zipasaurus">SoundCloud</a> and <a href="https://www.youtube.com/@zipasaurus">YouTube</a>.</p>
+  </section>
+
+  <section id="models" aria-labelledby="models-h">
+    <p class="sec-label">Interactive proof</p>
+    <h2 class="sec-title" id="models-h">3D models</h2>
+    <div class="models-teaser">
+      <div>
+        <p class="sec-intro" style="margin-bottom:20px">I specialise in 3D modelling — clothes and outfits for humanoids, and lately cars for games like Assetto Corsa. The viewer on the models page draws a model’s <b>real topology</b> over the solid mesh, so you can inspect the edge flow the way I do.</p>
+        <a class="btn btn-ghost" href="models.html">Open the topology viewer</a>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><b>246,350</b><span>triangles</span></div>
+        <div class="stat"><b>201,225</b><span>vertices</span></div>
+        <div class="stat"><b>142,817</b><span>topology edges</span></div>
+        <div class="stat"><b>4</b><span>meshes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <p class="sec-label">About</p>
+    <h2 class="sec-title" id="about-h">Hi, I’m Shaun</h2>
+    <div class="now-box reveal">
+      <p class="sec-label">Now · 11 December 2026</p>
+      <p>Rebuilding this site (again), shipping small games, and working towards a studio of my own. I have aphantasia — I can’t picture things in my head — which shapes how I build: research, sketch, feedback, then model. The studio will be called <b>Aphantasia</b>, because of course it will.</p>
+      <p class="latest" id="latest-post">Latest on Bluesky: <a href="https://zipasaurus.bsky.social">see posts →</a></p>
+      <p class="poke-line"><button type="button" id="poke-btn">Poke the dino</button><span id="poke-count"></span></p>
+    </div>
+    <div class="measure">
+      <p>I got into making games watching creators like Code Bullet and Dani Dev, and now I make small projects of my own — usually in game jams, where the 24-hour deadline stops me overthinking. Four years of corporate work taught me the other half: research first, get feedback early, then build.</p>
+      <p>Off-screen: 2000s Rovers and MGs, guitar, VR, and anime. If you played one of my games and liked it, that genuinely makes my day — say so.</p>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <p class="sec-label">Contact</p>
+    <h2 class="sec-title" id="contact-h">Say hello</h2>
+    <p class="sec-intro">Best way to reach me is a DM on Bluesky or Instagram — I read everything. Game feedback especially welcome.</p>
+    <div class="socials">
+      <a href="https://zipasaurus.bsky.social"><img src="https://cdn.simpleicons.org/bluesky" alt="">Bluesky</a>
+      <a href="https://www.instagram.com/zipasaurus/"><img src="https://cdn.simpleicons.org/instagram" alt="">Instagram</a>
+      <a href="https://www.youtube.com/@zipasaurus"><img src="https://cdn.simpleicons.org/youtube" alt="">YouTube</a>
+      <a href="https://www.twitch.tv/zipasaurus"><img src="https://cdn.simpleicons.org/twitch" alt="">Twitch</a>
+      <a href="https://www.tiktok.com/@zipasaurus"><img src="https://cdn.simpleicons.org/tiktok/1C1917" alt="">TikTok</a>
+      <a href="https://github.com/Zipasaurus"><img src="https://cdn.simpleicons.org/github/1C1917" alt="">GitHub</a>
+      <a href="https://soundcloud.com/zipasaurus"><img src="https://cdn.simpleicons.org/soundcloud" alt="">SoundCloud</a>
+      <a href="https://steamcommunity.com/id/zipasaurus"><img src="https://cdn.simpleicons.org/steam/1C1917" alt="">Steam</a>
+    </div>
+  </section>
+
+</div>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <p class="colophon">© 2026 Shaun “Zipasaurus” · UK<br>
+      Hand-written HTML, CSS and JavaScript. No framework, no tracking.<br>
+      Set in Fraunces and system type · <a href="feed.xml">RSS</a> · <a href="Gallery.html">car gallery</a> · <a href="watchlist.html">watchlist</a></p>
+      <p class="colophon">visitor <span class="counter" id="hit-counter">000000</span></p>
+    </div>
+  </div>
+</footer><script>
 (function(){
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // honest visit counter
+  // reveal on scroll (one behaviour, gated)
+  var els = document.querySelectorAll('.reveal');
+  if(reduced || !('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); }
+  else{
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }); }, {threshold:.12});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  // honest counter
   try{
-    var n = parseInt(localStorage.getItem('zip-visits-v2') || '0', 10) + 1;
-    localStorage.setItem('zip-visits-v2', String(n));
-    var s = String(n).padStart(6, '0');
-    document.getElementById('hit-counter').innerHTML = s.split('').map(function(d){ return '<span class="digit">'+d+'</span>'; }).join('');
+    var n = parseInt(localStorage.getItem('zip-visits-v5')||'0',10)+1;
+    localStorage.setItem('zip-visits-v5', String(n));
+    var c = document.getElementById('hit-counter'); if(c) c.textContent = String(n).padStart(6,'0');
   }catch(e){}
-  // Zip's clock (Europe/London)
-  function tick(){
-    try{
-      var now = new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
-      var el = document.getElementById('zip-clock'); if(el) el.textContent = now + ' UK';
-    }catch(e){}
+  // click-to-load mix embed
+  var lb = document.getElementById('load-mix');
+  if(lb){ lb.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.className='embed-frame'; f.title='Happy Hardcore Mix on SoundCloud'; f.loading='lazy';
+    f.src='https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/2046907200&color=177245&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false';
+    lb.parentNode.replaceWith(f);
+  });}
+  // latest Bluesky post
+  var lp = document.getElementById('latest-post');
+  if(lp){
+    fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=zipasaurus.bsky.social&limit=1&filter=posts_no_replies')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        var item = d && d.feed && d.feed[0]; if(!item) return;
+        var post = item.post, text = (post.record && post.record.text) || ''; if(!text) return;
+        var rkey = post.uri.split('/').pop();
+        lp.textContent = 'Latest on Bluesky: \u201C' + text.slice(0,120) + (text.length>120?'\u2026':'') + '\u201D ';
+        var a = document.createElement('a'); a.href='https://bsky.app/profile/zipasaurus.bsky.social/post/'+rkey; a.textContent='read \u2192';
+        lp.appendChild(a);
+      }).catch(function(){});
   }
-  tick(); setInterval(tick, 30000);
   // poke
-  var pokeBtn = document.getElementById('poke-btn'), pokeCount = document.getElementById('poke-count');
-  function renderPokes(){
-    var p = 0; try{ p = parseInt(localStorage.getItem('zip-pokes')||'0',10); }catch(e){}
-    if(pokeCount) pokeCount.textContent = p === 0 ? 'nobody has poked Zip yet. be the first!!' : ('you have poked Zip ' + p + (p===1?' time':' times') + '. he poked back. 👉🦖');
+  var pb = document.getElementById('poke-btn');
+  if(pb){
+    var pokes = 0; try{ pokes = parseInt(localStorage.getItem('zip-pokes')||'0',10); }catch(e){}
+    var pc = document.getElementById('poke-count');
+    function show(){ pc.textContent = pokes ? ('poked ' + pokes + (pokes===1?' time':' times') + '. he poked back.') : ''; }
+    show();
+    pb.addEventListener('click', function(){ pokes++; try{ localStorage.setItem('zip-pokes', String(pokes)); }catch(e){} show(); });
   }
-  renderPokes();
-  if(pokeBtn) pokeBtn.addEventListener('click', function(ev){
-    ev.preventDefault();
-    try{ var p = parseInt(localStorage.getItem('zip-pokes')||'0',10)+1; localStorage.setItem('zip-pokes', String(p)); }catch(e){}
-    renderPokes();
+  // Konami dino rain (hidden treat)
+  var seq=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], pos=0;
+  document.addEventListener('keydown', function(e){
+    pos = (e.key===seq[pos]) ? pos+1 : (e.key===seq[0] ? 1 : 0);
+    if(pos===seq.length){ pos=0; rain(); }
   });
-  // favourite star
-  var favBtn = document.getElementById('fav-btn');
-  function renderFav(){
-    var f = false; try{ f = localStorage.getItem('zip-fav')==='1'; }catch(e){}
-    if(favBtn) favBtn.textContent = f ? '🌟 Favourited!! (click to undo)' : '⭐ Add to Favourites';
-  }
-  renderFav();
-  if(favBtn) favBtn.addEventListener('click', function(ev){
-    ev.preventDefault();
-    try{ var f = localStorage.getItem('zip-fav')==='1'; localStorage.setItem('zip-fav', f?'0':'1'); }catch(e){}
-    renderFav();
-  });
-  // random game
-  var games = ['nagukab','dungeons-with-a-pinch-of-magic','will-of-the-wizard','pleasant-present','snorlax-cookie-clicker'];
-  var rg = document.getElementById('random-game');
-  if(rg) rg.addEventListener('click', function(){
-    var g = games[Math.floor(Math.random()*games.length)];
-    window.location.href = 'https://zipasaurus.itch.io/' + g;
-  });
-  // layout switcher
-  var themeBtns = document.querySelectorAll('[data-theme-btn]');
-  function setTheme(name){
-    if(name==='classic'){ delete document.documentElement.dataset.theme; }
-    else { document.documentElement.dataset.theme = name; }
-    try{ localStorage.setItem('zip-theme', name); }catch(e){}
-    themeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.themeBtn===name ? 'true' : 'false'); });
-  }
-  var savedTheme = 'classic'; try{ savedTheme = localStorage.getItem('zip-theme')||'classic'; }catch(e){}
-  setTheme(savedTheme);
-  themeBtns.forEach(function(b){ b.addEventListener('click', function(){ setTheme(b.dataset.themeBtn); }); });
-  // sparkle + ticker toggles
-  var sparklesOn = true; try{ sparklesOn = localStorage.getItem('zip-sparkles') !== '0'; }catch(e){}
-  var sparkleBtn = document.getElementById('sparkle-toggle');
-  function renderSparkleBtn(){ if(sparkleBtn){ sparkleBtn.textContent = sparklesOn ? '✨ Sparkles: on' : '✨ Sparkles: off'; sparkleBtn.setAttribute('aria-pressed', sparklesOn?'true':'false'); } }
-  renderSparkleBtn();
-  if(sparkleBtn) sparkleBtn.addEventListener('click', function(){
-    sparklesOn = !sparklesOn;
-    try{ localStorage.setItem('zip-sparkles', sparklesOn?'1':'0'); }catch(e){}
-    renderSparkleBtn();
-    var cv = document.getElementById('sparkle-canvas'); if(cv) cv.style.display = sparklesOn ? '' : 'none';
-  });
-  var tickerBtn = document.getElementById('ticker-toggle'), tickerPaused = false;
-  if(tickerBtn) tickerBtn.addEventListener('click', function(){
-    tickerPaused = !tickerPaused;
-    var track = document.querySelector('.marquee .track');
-    if(track) track.style.animationPlayState = tickerPaused ? 'paused' : '';
-    tickerBtn.textContent = tickerPaused ? '▶ Play ticker' : '⏸ Pause ticker';
-    tickerBtn.setAttribute('aria-pressed', tickerPaused?'true':'false');
-  });
-  // sparkle cursor trail
-  if(!reduced && sparklesOn && window.matchMedia('(pointer:fine)').matches){
-    var cv = document.createElement('canvas'); cv.id='sparkle-canvas'; document.body.appendChild(cv);
-    var ctx = cv.getContext('2d'); var parts = [];
-    function size(){ cv.width = innerWidth; cv.height = innerHeight; } size(); addEventListener('resize', size);
-    var last = 0;
-    addEventListener('mousemove', function(e){
-      var now = performance.now(); if(now-last < 40) return; last = now;
-      parts.push({x:e.clientX, y:e.clientY, life:1, vx:(Math.random()-.5)*.6, vy:Math.random()*.8+.2, r:Math.random()*2+1});
-      if(parts.length>60) parts.shift();
-    });
-    (function loop(){
-      ctx.clearRect(0,0,cv.width,cv.height);
-      parts = parts.filter(function(p){ return p.life>0; });
-      parts.forEach(function(p){
-        p.life -= .03; p.x += p.vx; p.y += p.vy;
-        ctx.globalAlpha = Math.max(p.life,0); ctx.fillStyle = '#ffe94d';
-        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(loop);
-    })();
-  }
-  // konami code -> dino rain
-  var seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'], pos = 0;
-  addEventListener('keydown', function(e){
-    pos = (e.key === seq[pos]) ? pos+1 : (e.key === seq[0] ? 1 : 0);
-    if(pos === seq.length){
-      pos = 0;
-      if(reduced) return;
-      for(var i=0;i<24;i++){
-        var d = document.createElement('div'); d.className='dino-rain'; d.textContent='🦖';
-        d.style.left = Math.random()*100+'vw'; d.style.animationDuration = (2+Math.random()*2.5)+'s'; d.style.animationDelay = (Math.random()*.8)+'s';
-        document.body.appendChild(d);
-        (function(el){ setTimeout(function(){ el.remove(); }, 6000); })(d);
-      }
+  function rain(){
+    if(reduced) return;
+    for(var i=0;i<24;i++){
+      var s=document.createElement('span'); s.textContent='🦖';
+      s.style.cssText='position:fixed;top:-40px;font-size:'+(18+Math.random()*22)+'px;left:'+(Math.random()*100)+'vw;z-index:99;pointer-events:none;transition:transform 2.6s linear,opacity 2.6s';
+      document.body.appendChild(s);
+      requestAnimationFrame(function(el){ return function(){ el.style.transform='translateY(110vh) rotate(360deg)'; el.style.opacity='0'; }; }(s));
+      setTimeout(function(el){ return function(){ el.remove(); }; }(s), 2800);
     }
-  });
-  // Bluesky comment wall (public API, no key)
-  function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function ago(iso){
-    var s = (Date.now() - new Date(iso).getTime())/1000;
-    if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+'m ago'; if(s<86400) return Math.floor(s/3600)+'h ago';
-    return Math.floor(s/86400)+'d ago';
   }
-  var wall = document.getElementById('bsky-wall');
-  fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=zipasaurus.bsky.social&limit=5&filter=posts_no_replies')
-    .then(function(r){ if(!r.ok) throw new Error('bad'); return r.json(); })
-    .then(function(data){
-      var items = (data.feed||[]).map(function(f){ return f.post; }).filter(Boolean);
-      if(!items.length) throw new Error('empty');
-      var first = items[0];
-      var st = document.getElementById('latest-status');
-      if(st && first.record && first.record.text) st.textContent = first.record.text.slice(0,60) + (first.record.text.length>60?'…':'');
-      wall.innerHTML = items.map(function(p){
-        var rkey = (p.uri||'').split('/').pop();
-        var url = 'https://bsky.app/profile/' + p.author.handle + '/post/' + rkey;
-        var img = '';
-        if(p.embed && p.embed.images && p.embed.images[0]) img = '<img class="cimg" src="'+esc(p.embed.images[0].thumb)+'" alt="'+esc(p.embed.images[0].alt||'post image')+'" loading="lazy">';
-        return '<div class="comment">'
-          + '<img class="avatar" src="'+esc(p.author.avatar||'')+'" alt="" loading="lazy" onerror="this.remove()">'
-          + '<div><div class="cmeta"><b>'+esc(p.author.displayName||p.author.handle)+'</b> @'+esc(p.author.handle)+' · '+ago(p.record.createdAt)+'</div>'
-          + '<p class="ctext">'+esc(p.record.text)+'</p>' + img
-          + '<div class="cstats">💬 '+(p.replyCount||0)+' · 🔁 '+(p.repostCount||0)+' · ❤️ '+(p.likeCount||0)+' · <a href="'+url+'">view on Bluesky</a></div></div></div>';
-      }).join('');
-    })
-    .catch(function(){
-      wall.innerHTML = '<p class="muted">Couldn\'t load the latest posts just now — <a href="https://zipasaurus.bsky.social">see them on Bluesky</a>.</p>';
-      var st = document.getElementById('latest-status'); if(st) st.textContent = 'see Bluesky →';
-    });
 })();
 </script>
-
-<footer>
-  <div class="webring">~*~ <a href="index.html">« prev</a> | <a href="Projects.html">random game</a> | <a href="Socials.html">next »</a> ~*~ part of the <b>UK Game Dev Webring</b> (population: me, so far)</div>
-  <div>
-    <a class="btn88" style="background:#5b3a99" href="https://zipasaurus.itch.io/">PLAY MY GAMES</a>
-    <a class="btn88" style="background:#ff6600" href="dj.html">DJ ZONE</a>
-    <a class="btn88" style="background:#1668b4" href="assets.html">3D STUFF</a>
-    <a class="btn88" style="background:#4a9e06" href="press.html">PRESS / CV</a>
-  </div>
-  <p>Neighbours (sites I like):</p>
-  <div class="neighbours" style="justify-content:center">
-    <a class="btn88" style="background:#d63384" href="https://nomnomnami.com/">NOMNOMNAMI</a>
-    <a class="btn88" style="background:#2e7d32" href="https://neocities.org/">NEOCITIES</a>
-    <a class="btn88" style="background:#111" href="https://www.derekyu.com/">DEREK YU</a>
-    <a class="btn88" style="background:#6d3bd1" href="https://petrapixel.neocities.org/">PETRAPIXEL</a>
-  </div>
-  <p>© 2006–2026 Zipasaurus. Hand-coded with love and too much caffeine. Best viewed at 1024×768. <span class="accent">Status: online-ish</span></p>
-  <p class="scribble">thanks for stopping by!! — Zip 🦖</p>
-</footer>
-</div>
 </body>
 </html>
